@@ -1,0 +1,1 @@
+import{_ as n,e as a,w as e,b as c,f as s,g as _,i as r,j as l}from"./index-Bsg3zwif.js";const u={};function f(d,i){const t=r,o=c("global-ku-root");return s(),a(o,null,{default:e(()=>[_(t,{class:"mt-10 text-center text-green-500"},{default:e(()=>[l(" 关于页面 ")]),_:1})]),_:1})}const m=n(u,[["render",f]]);export{m as default};

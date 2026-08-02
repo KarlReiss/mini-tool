@@ -71,6 +71,31 @@ export default defineConfig({
     {
       center: 'flex justify-center items-center',
     },
+    // ========== 语义化主题色（亮/暗自动切换） ==========
+    // 页面背景
+    { 'bg-page': 'bg-[#f5f7fb] dark:bg-[#0b0f1a]' },
+    // 卡片/容器背景（页面里的凸起块）
+    { 'bg-card': 'bg-white dark:bg-[#141b2d]' },
+    // 卡片的次级背景（和 bg-card 形成层次感的深色块，例如下拉菜单 / badge 等）
+    { 'bg-card-sub': 'bg-[#f1f5f9] dark:bg-[#0f1623]' },
+    // 强调背景（顶部 hero 区域）
+    { 'bg-hero': 'bg-gradient-to-br from-[#eef2ff] to-[#f8fafc] dark:from-[#1a2332] dark:to-[#0f1623]' },
+    // 主文字
+    { 'text-main': 'text-[#111827] dark:text-white' },
+    // 常规文字
+    { 'text-sub': 'text-[#374151] dark:text-gray-200' },
+    // 次要文字
+    { 'text-muted': 'text-[#6b7280] dark:text-gray-400' },
+    // 占位/极弱文字
+    { 'text-faint': 'text-[#9ca3af] dark:text-gray-500' },
+    // 边框颜色（卡片用）
+    { 'border-card': 'border-[#e2e8f0] dark:border-white/5' },
+    // 分割线颜色
+    { 'border-divider': 'border-[#e5e7eb] dark:border-white/10' },
+    // Tabbar 背景
+    { 'bg-tabbar': 'bg-white dark:bg-[#0f1623]' },
+    // Tabbar 边框
+    { 'border-tabbar': 'border-t border-[#eee] dark:border-white/5' },
   ],
   // 动态图标需要在这里配置，或者写在vue页面中注释掉
   safelist: [

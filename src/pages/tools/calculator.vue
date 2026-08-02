@@ -215,7 +215,7 @@ function copyToClipboard(text: string) {
 </script>
 
 <template>
-  <view class="min-h-screen bg-gray-50 pt-safe pb-8">
+  <view class="min-h-screen bg-page pt-safe pb-8">
     <view class="m-auto max-w-[480px]">
       <!-- Tab 导航 -->
       <scroll-view scroll-x class="whitespace-nowrap bg-white shadow-sm sticky top-0 z-10">

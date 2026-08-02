@@ -294,7 +294,7 @@ initGame()
         </view>
         <view class="space-y-2">
           <view
-            v-for="(s: any, i: number) in filteredLeaderboard.slice(0, 5)"
+            v-for="(s, i) in filteredLeaderboard.slice(0, 5)"
             :key="i"
             class="flex items-center justify-between rounded-xl px-3 py-2 animate-fade-in-up"
             :class="i === 0 ? 'bg-gradient-to-r from-yellow-50 to-amber-100 ring-1 ring-yellow-200' : 'bg-gray-50'"

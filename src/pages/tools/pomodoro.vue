@@ -82,19 +82,19 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <view class="min-h-screen bg-gray-50">
+  <view class="min-h-screen bg-page pt-safe pb-8">
     <view class="m-auto max-w-[480px] px-4 py-6">
       <!-- 状态卡片 -->
       <view
-        class="animate-fade-in-up relative overflow-hidden rounded-3xl shadow-lg"
-        :class="mode === 'work' ? 'bg-gradient-to-br from-red-400 to-orange-400' : 'bg-gradient-to-br from-green-400 to-emerald-400'"
+        class="relative overflow-hidden rounded-3xl shadow-lg"
+        :class="mode === 'work' ? 'bg-gradient-to-br from-orange-500 to-red-500' : 'bg-gradient-to-br from-emerald-500 to-teal-500'"
       >
         <view class="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white opacity-10" />
         <view class="absolute -bottom-12 -left-8 h-28 w-28 rounded-full bg-white opacity-10" />
 
         <view class="relative px-6 py-8 text-center">
           <view class="mb-3 flex items-center justify-center gap-2">
-            <view class="animate-breathe h-2 w-2 rounded-full bg-white" />
+            <view class="h-2 w-2 rounded-full bg-white" />
             <text class="text-sm font-medium text-white opacity-90">{{ statusText }}</text>
           </view>
 
@@ -112,7 +112,7 @@ onUnmounted(() => {
             </svg>
             <view class="absolute inset-0 flex flex-col items-center justify-center">
               <text class="text-5xl font-bold text-white tabular-nums">{{ displayTime }}</text>
-              <text class="mt-1 text-xs text-white opacity-70">{{ mode === 'work' ? '专注时间' : '休息时间' }}</text>
+              <text class="mt-1 text-xs text-white opacity-80">{{ mode === 'work' ? '专注时间' : '休息时间' }}</text>
             </view>
           </view>
 
@@ -120,22 +120,20 @@ onUnmounted(() => {
           <view class="mt-4 flex items-center justify-center gap-4">
             <view
               v-if="!isRunning"
-              class="rounded-full bg-white px-8 py-3 shadow-md"
+              class="rounded-full bg-white/10 backdrop-blur-sm px-8 py-3 active:scale-95 transition-transform shadow-lg"
               @click="start"
             >
-              <text class="text-base font-bold" :class="mode === 'work' ? 'text-red-500' : 'text-green-500'">
-                开始
-              </text>
+              <text class="text-base font-bold text-white">开始</text>
             </view>
             <view
               v-else
-              class="rounded-full bg-white px-8 py-3 shadow-md"
+              class="rounded-full bg-white/10 backdrop-blur-sm px-8 py-3 active:scale-95 transition-transform shadow-lg"
               @click="pause"
             >
-              <text class="text-base font-bold text-gray-600">暂停</text>
+              <text class="text-base font-bold text-white">暂停</text>
             </view>
             <view
-              class="rounded-full border border-white/50 px-6 py-3"
+              class="rounded-full border border-white/30 px-6 py-3 active:scale-95 transition-transform"
               @click="reset"
             >
               <text class="text-sm text-white">重置</text>
@@ -145,21 +143,21 @@ onUnmounted(() => {
       </view>
 
       <!-- 统计 -->
-      <view class="animate-fade-in-up mt-4 rounded-2xl bg-white px-5 py-4 shadow-sm">
+      <view class="mt-4 rounded-2xl bg-card border border-card px-5 py-4">
         <view class="flex items-center justify-around">
           <view class="text-center">
-            <text class="text-2xl font-bold text-red-500">{{ completedCount }}</text>
-            <text class="mt-1 block text-xs text-gray-400">已完成番茄</text>
+            <text class="text-2xl font-bold text-orange-500 dark:text-orange-400">{{ completedCount }}</text>
+            <text class="mt-1 block text-[11px] text-muted">已完成番茄</text>
           </view>
-          <view class="h-10 w-px bg-gray-100" />
+          <view class="h-10 w-px border-divider" />
           <view class="text-center">
-            <text class="text-2xl font-bold text-gray-600">{{ completedCount * 25 }}</text>
-            <text class="mt-1 block text-xs text-gray-400">专注分钟</text>
+            <text class="text-2xl font-bold text-main">{{ completedCount * 25 }}</text>
+            <text class="mt-1 block text-[11px] text-muted">专注分钟</text>
           </view>
-          <view class="h-10 w-px bg-gray-100" />
+          <view class="h-10 w-px border-divider" />
           <view class="text-center">
-            <text class="text-2xl font-bold text-green-500">{{ completedCount }}</text>
-            <text class="mt-1 block text-xs text-gray-400">休息次数</text>
+            <text class="text-2xl font-bold text-emerald-500 dark:text-emerald-400">{{ completedCount }}</text>
+            <text class="mt-1 block text-[11px] text-muted">休息次数</text>
           </view>
         </view>
       </view>
@@ -167,18 +165,22 @@ onUnmounted(() => {
       <!-- 模式切换 -->
       <view class="mt-4 grid grid-cols-2 gap-3">
         <view
-          class="rounded-xl bg-white p-4 shadow-sm transition-all active:scale-95"
-          :class="mode === 'work' ? 'ring-2 ring-red-400' : ''"
+          class="rounded-xl p-4 transition-all active:scale-95 border"
+          :class="mode === 'work'
+            ? 'bg-gradient-to-br from-orange-500 to-red-500 border-white/20'
+            : 'bg-card border-card'"
           @click="pause(); mode = 'work'; remaining = TOTAL_SECONDS"
         >
-          <text class="text-sm font-medium text-gray-600">工作 25分</text>
+          <text class="text-sm font-medium" :class="mode === 'work' ? 'text-white' : 'text-sub'">工作 25分</text>
         </view>
         <view
-          class="rounded-xl bg-white p-4 shadow-sm transition-all active:scale-95"
-          :class="mode === 'break' ? 'ring-2 ring-green-400' : ''"
+          class="rounded-xl p-4 transition-all active:scale-95 border"
+          :class="mode === 'break'
+            ? 'bg-gradient-to-br from-emerald-500 to-teal-500 border-white/20'
+            : 'bg-card border-card'"
           @click="pause(); mode = 'break'; remaining = BREAK_MINUTES * 60"
         >
-          <text class="text-sm font-medium text-gray-600">休息 5分</text>
+          <text class="text-sm font-medium" :class="mode === 'break' ? 'text-white' : 'text-sub'">休息 5分</text>
         </view>
       </view>
     </view>

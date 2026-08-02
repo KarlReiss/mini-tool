@@ -1,4 +1,4 @@
-<script lang="ts" setup>
+<script setup lang="ts">
 import { MODE_LIST } from '@/app/providers/modeManager'
 import { useMode } from '@/hooks/useMode'
 
@@ -11,16 +11,16 @@ const { currentMode, switchMode } = useMode()
       <view
         v-for="mode in MODE_LIST"
         :key="mode.id"
-        class="flex items-center gap-1.5 rounded-2xl px-4 py-2.5 transition-all duration-300 active:scale-95"
+        class="flex items-center gap-1.5 rounded-2xl px-3.5 py-2 transition-all duration-300 active:scale-95 border"
         :class="currentMode === mode.id
-          ? `bg-gradient-to-r ${mode.gradient} shadow-md`
-          : 'bg-white shadow-sm'"
+          ? `bg-gradient-to-r ${mode.gradient} border-white/20 shadow-md`
+          : 'bg-[#141b2d] border-white/5'"
         @click="switchMode(mode.id)"
       >
-        <text class="text-lg">{{ mode.icon }}</text>
+        <text class="text-base">{{ mode.icon }}</text>
         <text
-          class="text-sm font-medium whitespace-nowrap"
-          :class="currentMode === mode.id ? 'text-white' : 'text-gray-500'"
+          class="text-xs font-medium whitespace-nowrap"
+          :class="currentMode === mode.id ? 'text-white' : 'text-gray-300'"
         >
           {{ mode.name }}
         </text>

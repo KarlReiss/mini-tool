@@ -19,6 +19,7 @@ function getImageByIndex(index: number, item: CustomTabBarItem) {
 
 <template>
   <view class="flex flex-col items-center justify-center">
+    <!-- Wot UI 图标 -->
     <template v-if="item.iconType === 'uiLib'">
       <wd-icon
         :name="tabbarStore.curIdx === index && item.iconActive ? item.iconActive : item.icon"
@@ -26,13 +27,22 @@ function getImageByIndex(index: number, item: CustomTabBarItem) {
         :color="tabbarStore.curIdx === index ? '#0957DE' : '#999999'"
       />
     </template>
+    <!-- UnoCSS 图标 / Iconfont -->
     <template v-if="item.iconType === 'unocss' || item.iconType === 'iconfont'">
       <view :class="[item.icon, isBulge ? 'text-80px' : 'text-20px']" />
     </template>
+    <!-- 本地图片 -->
     <template v-if="item.iconType === 'image'">
       <image :src="getImageByIndex(index, item)" mode="scaleToFill" :class="isBulge ? 'h-80px w-80px' : 'h-24px w-24px'" />
     </template>
-    <view v-if="!isBulge" class="mt-2px text-12px">
+    <!-- Emoji（最稳定，无外部依赖） -->
+    <template v-if="item.iconType === 'emoji'">
+      <text :class="isBulge ? 'text-5xl' : 'text-2xl'" :style="{ filter: tabbarStore.curIdx === index ? 'none' : 'grayscale(1) opacity(.75)' }">
+        {{ tabbarStore.curIdx === index && item.iconActive ? item.iconActive : item.icon }}
+      </text>
+    </template>
+    <!-- 文字标签 -->
+    <view v-if="!isBulge" class="mt-0.5 text-xs">
       {{ item.text }}
     </view>
     <!-- 角标显示 -->

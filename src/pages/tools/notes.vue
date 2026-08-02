@@ -108,32 +108,32 @@ loadNotes()
 </script>
 
 <template>
-  <view class="min-h-screen bg-gray-50">
+  <view class="min-h-screen bg-page pt-safe pb-8">
     <view class="m-auto max-w-[480px] px-4 py-6">
       <!-- 输入框 -->
-      <view class="animate-fade-in-up rounded-2xl bg-white p-4 shadow-sm">
+      <view class="rounded-2xl bg-card border border-card p-4">
         <view v-if="editingId" class="mb-2 flex items-center justify-between">
-          <text class="text-xs font-medium text-blue-500">编辑模式</text>
-          <text class="text-xs text-gray-400" @click="cancelEdit">取消</text>
+          <text class="text-xs font-medium text-emerald-500 dark:text-emerald-400">编辑模式</text>
+          <text class="text-xs text-faint" @click="cancelEdit">取消</text>
         </view>
         <textarea
           v-model="newContent"
-          class="min-h-[80px] w-full resize-none rounded-lg bg-gray-50 p-3 text-sm text-gray-700"
+          class="min-h-[80px] w-full resize-none rounded-xl bg-card-sub p-3 text-sm text-main placeholder:text-faint border border-card"
           placeholder="快速记录一条..."
           :maxlength="200"
         />
         <view class="mt-2 flex items-center justify-between">
-          <text class="text-xs text-gray-400">{{ newContent.length }}/200</text>
+          <text class="text-xs text-faint">{{ newContent.length }}/200</text>
           <view
             v-if="editingId"
-            class="rounded-lg bg-blue-500 px-6 py-2 transition-transform active:scale-95"
+            class="rounded-xl bg-gradient-to-r from-blue-500 to-indigo-500 px-6 py-2 transition-transform active:scale-95 shadow-lg shadow-blue-500/20"
             @click="saveEdit"
           >
             <text class="text-sm font-medium text-white">保存</text>
           </view>
           <view
             v-else
-            class="rounded-lg bg-orange-500 px-6 py-2 transition-transform active:scale-95"
+            class="rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-6 py-2 transition-transform active:scale-95 shadow-lg shadow-amber-500/20"
             @click="addNote"
           >
             <text class="text-sm font-medium text-white">添加</text>
@@ -143,34 +143,34 @@ loadNotes()
 
       <!-- 便签列表 -->
       <view class="mt-4">
-        <view v-if="notes.length === 0" class="flex flex-col items-center py-12">
-          <wd-icon name="notes" size="48px" color="#d1d5db" />
-          <text class="mt-3 text-sm text-gray-400">还没有便签，快来记录吧</text>
+        <view v-if="notes.length === 0" class="flex flex-col items-center py-16">
+          <view class="w-16 h-16 rounded-2xl bg-card border border-card flex items-center justify-center">
+            <text class="text-3xl">📝</text>
+          </view>
+          <text class="mt-4 text-sm text-faint">还没有便签，快来记录吧</text>
         </view>
 
         <view v-else>
-          <view class="mb-2 flex items-center gap-2">
-            <view class="h-4 w-1 rounded-full bg-gray-300" />
-            <text class="text-base font-bold text-gray-700">我的便签</text>
-            <text class="text-xs text-gray-400">{{ notes.length }} 条</text>
+          <view class="mb-2.5 flex items-center gap-2 px-1">
+            <view class="w-1 h-4 rounded-full bg-gradient-to-b from-amber-500 to-orange-500" />
+            <text class="text-sm font-semibold text-sub">我的便签</text>
+            <text class="text-[11px] text-faint">{{ notes.length }} 条</text>
           </view>
 
           <view class="space-y-3">
             <view
               v-for="note in notes"
               :key="note.id"
-              class="animate-fade-in-up rounded-xl bg-white p-4 shadow-sm"
+              class="rounded-2xl bg-card border border-card p-4 active:scale-[0.99] transition-transform"
             >
-              <view class="flex items-start justify-between">
-                <text class="flex-1 whitespace-pre-wrap break-words text-sm text-gray-700">
-                  {{ note.content }}
-                </text>
-              </view>
-              <view class="mt-2 flex items-center justify-between">
-                <text class="text-xs text-gray-400">{{ formatTime(note.updatedAt) }}</text>
-                <view class="flex gap-3">
-                  <text class="text-xs text-blue-500" @click="startEdit(note)">编辑</text>
-                  <text class="text-xs text-red-400" @click="deleteNote(note.id)">删除</text>
+              <text class="block whitespace-pre-wrap break-words text-sm text-sub leading-relaxed">
+                {{ note.content }}
+              </text>
+              <view class="mt-3 flex items-center justify-between pt-3 border-t border-divider">
+                <text class="text-[11px] text-faint">{{ formatTime(note.updatedAt) }}</text>
+                <view class="flex gap-4">
+                  <text class="text-[11px] text-blue-500 dark:text-blue-400 active:opacity-70" @click="startEdit(note)">编辑</text>
+                  <text class="text-[11px] text-red-500 dark:text-red-400 active:opacity-70" @click="deleteNote(note.id)">删除</text>
                 </view>
               </view>
             </view>

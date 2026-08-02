@@ -222,7 +222,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <view class="min-h-screen bg-gray-50 pt-safe pb-20">
+  <view class="min-h-screen bg-page pt-safe pb-20">
     <view class="m-auto max-w-[480px] px-4 py-4">
       <!-- 月份切换 -->
       <view class="flex flex-nowrap items-center justify-between mb-4 gap-2">

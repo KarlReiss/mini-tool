@@ -1,4 +1,4 @@
-<script lang="ts" setup>
+<script setup lang="ts">
 import type { MealType } from '@/app/providers/mealManager'
 import { useMode } from '@/hooks/useMode'
 import {
@@ -126,29 +126,29 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <view class="rounded-2xl bg-white p-4 shadow-sm animate-fade-in-up">
+  <view class="rounded-2xl bg-[#141b2d] border border-white/5 p-4">
     <!-- 喝水行 -->
     <view
       class="flex items-center gap-3 rounded-xl p-2 transition-all"
-      :class="waterTimeNow ? 'animate-breathe bg-blue-50' : ''"
+      :class="waterTimeNow ? 'animate-breathe bg-blue-500/10' : ''"
       @click="navigateTo('/pages/tools/water')"
     >
       <text class="text-lg">💧</text>
       <view class="flex-1">
         <view class="flex items-center justify-between">
-          <text class="text-sm text-gray-700 font-medium">今日饮水</text>
-          <text class="text-sm text-blue-500 font-bold">{{ waterPercent }}%</text>
+          <text class="text-sm text-gray-200 font-medium">今日饮水</text>
+          <text class="text-sm text-blue-400 font-bold">{{ waterPercent }}%</text>
         </view>
-        <view class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
+        <view class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/5">
           <view
             class="h-full rounded-full from-blue-400 to-cyan-400 bg-gradient-to-r transition-all duration-500"
             :style="{ width: `${waterPercent}%` }"
           />
         </view>
         <view class="mt-1 flex items-center justify-between">
-          <text class="text-xs text-gray-400">{{ todayCups }} / {{ WATER_DAILY_GOAL }} 杯</text>
+          <text class="text-[11px] text-gray-400">{{ todayCups }} / {{ WATER_DAILY_GOAL }} 杯</text>
           <view
-            class="rounded-full bg-blue-500 px-3 py-0.5 text-xs text-white font-medium transition-transform active:scale-95"
+            class="rounded-full bg-blue-500 px-3 py-0.5 text-[11px] text-white font-medium transition-transform active:scale-95"
             @click.stop="doRecordDrink"
           >
             +1 杯
@@ -163,13 +163,13 @@ onUnmounted(() => {
         <view
           v-for="m in MEAL_TYPES"
           :key="m.id"
-          class="flex flex-1 items-center justify-center gap-1 border rounded-full px-1 py-1.5 text-xs transition-all active:scale-95"
+          class="flex flex-1 items-center justify-center gap-1 border rounded-full px-1 py-1.5 text-[11px] transition-all active:scale-95"
           :class="[
             todayMeals[m.id]?.checked
-              ? 'border-green-500 bg-green-500 text-white'
+              ? 'border-emerald-500/50 bg-emerald-500/20 text-emerald-300'
               : currentMealType === m.id
-                ? 'border-yellow-300 bg-yellow-100 text-yellow-800'
-                : 'border-gray-100 bg-gray-100 text-gray-600',
+                ? 'border-amber-400/40 bg-amber-400/10 text-amber-300'
+                : 'border-white/5 bg-white/5 text-gray-400',
           ]"
           @click.stop="doToggleMeal(m.id, $event)"
         >
@@ -182,12 +182,12 @@ onUnmounted(() => {
             class="ml-0.5 opacity-80"
             @click.stop="openNotePopup(m.id, $event)"
           >
-            <wd-icon name="edit" size="10px" :color="todayMeals[m.id]?.checked ? '#fff' : '#6b7280'" />
+            <wd-icon name="edit" size="10px" :color="todayMeals[m.id]?.checked ? '#6ee7b7' : '#9ca3af'" />
           </view>
         </view>
       </view>
       <view class="mt-2 px-1">
-        <text class="text-xs text-gray-500 leading-relaxed">
+        <text class="text-[11px] text-gray-400 leading-relaxed">
           💡 {{ tipText }}
         </text>
       </view>
@@ -197,15 +197,15 @@ onUnmounted(() => {
     <view class="mt-3 flex items-center gap-3">
       <view class="flex gap-2">
         <view
-          class="rounded-full px-3 py-1.5 text-xs font-medium transition-all active:scale-95"
-          :class="todaySleep.bedTime ? 'bg-purple-100 text-purple-600' : 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow-sm'"
+          class="rounded-full px-3 py-1.5 text-[11px] font-medium transition-all active:scale-95"
+          :class="todaySleep.bedTime ? 'bg-purple-500/15 text-purple-300' : 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow-sm'"
           @click="doRecordBed"
         >
           {{ todaySleep.bedTime ? `🌙 ${formatTime(todaySleep.bedTime)}` : '就寝打卡' }}
         </view>
         <view
-          class="rounded-full px-3 py-1.5 text-xs font-medium transition-all active:scale-95"
-          :class="todaySleep.wakeTime ? 'bg-indigo-100 text-indigo-600' : 'bg-gradient-to-r from-indigo-500 to-blue-500 text-white shadow-sm'"
+          class="rounded-full px-3 py-1.5 text-[11px] font-medium transition-all active:scale-95"
+          :class="todaySleep.wakeTime ? 'bg-indigo-500/15 text-indigo-300' : 'bg-gradient-to-r from-indigo-500 to-blue-500 text-white shadow-sm'"
           @click="doRecordWake"
         >
           {{ todaySleep.wakeTime ? `🌅 ${formatTime(todaySleep.wakeTime)}` : '起床打卡' }}
@@ -213,33 +213,33 @@ onUnmounted(() => {
       </view>
       <view class="flex-1">
         <view class="flex items-center justify-between">
-          <text class="text-xs text-gray-700 font-medium">
+          <text class="text-[11px] text-gray-200 font-medium">
             {{ sleepHours }}h / {{ todaySleep.targetHours }}h
-            <text v-if="sleepPercent >= 100" class="text-purple-500"> ✓</text>
+            <text v-if="sleepPercent >= 100" class="text-purple-400"> ✓</text>
           </text>
-          <text class="text-xs text-purple-500 font-bold">{{ sleepPercent }}%</text>
+          <text class="text-[11px] text-purple-400 font-bold">{{ sleepPercent }}%</text>
         </view>
-        <view class="mt-1 h-1 w-full overflow-hidden rounded-full bg-gray-100">
+        <view class="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/5">
           <view
             class="h-full rounded-full from-purple-400 to-indigo-400 bg-gradient-to-r transition-all duration-500"
             :style="{ width: `${sleepPercent}%` }"
           />
         </view>
         <view v-if="sleepPercent < 100" class="mt-0.5">
-          <text class="text-[10px] text-gray-400">建议 22:30-23:30 就寝</text>
+          <text class="text-[10px] text-gray-500">建议 22:30-23:30 就寝</text>
         </view>
       </view>
     </view>
 
     <!-- 备注弹窗 -->
-    <wd-popup v-model="showNotePopup" position="bottom" :safe-area-inset-bottom="true">
+    <wd-popup v-model="showNotePopup" position="bottom" :safe-area-inset-bottom="true" custom-style="background:#141b2d;">
       <view class="p-5">
         <view class="mb-4 flex items-center justify-between">
-          <text class="text-base text-gray-800 font-bold">
+          <text class="text-base text-white font-bold">
             {{ MEAL_TYPES.find(m => m.id === noteMealType)?.name }} 备注
           </text>
-          <view class="rounded-full bg-gray-100 p-1 active:scale-90" @click="showNotePopup = false">
-            <wd-icon name="close" size="16px" color="#6b7280" />
+          <view class="rounded-full bg-white/5 p-1 active:scale-90" @click="showNotePopup = false">
+            <wd-icon name="close" size="16px" color="#9ca3af" />
           </view>
         </view>
         <wd-textarea
@@ -247,7 +247,7 @@ onUnmounted(() => {
           placeholder="记录这一餐吃了什么、感受如何..."
           :maxlength="200"
           :auto-height="true"
-          custom-style="background:#f9fafb; border-radius:12px;"
+          custom-style="background:#0f1623; border-radius:12px; color:#e5e7eb;"
         />
         <view class="mt-4 flex gap-3">
           <view class="flex-1">

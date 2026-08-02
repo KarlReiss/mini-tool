@@ -246,17 +246,17 @@ function openCustomTime() {
 </script>
 
 <template>
-  <view class="min-h-screen bg-gray-50 pt-safe">
+  <view class="min-h-screen bg-page pt-safe pb-8">
     <view class="m-auto max-w-[480px] px-4 py-6">
       <!-- 日期 Tab -->
-      <view class="mb-4 flex gap-2 animate-fade-in-up">
+      <view class="mb-4 flex gap-2">
         <view
           v-for="tab in (['today', 'yesterday', 'week'] as DateTab[])"
           :key="tab"
-          class="flex-1 rounded-2xl py-2.5 text-center text-sm font-medium transition-all active:scale-95"
+          class="flex-1 rounded-2xl py-2.5 text-center text-sm font-medium transition-all active:scale-95 border"
           :class="dateTab === tab
-            ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white shadow-md'
-            : 'bg-white text-gray-500 shadow-sm'"
+            ? 'bg-gradient-to-r from-blue-500 to-purple-500 text-white border-white/20 shadow-lg shadow-blue-500/20'
+            : 'bg-card text-muted border-card'"
           @click="dateTab = tab"
         >
           {{ tab === 'today' ? '今日' : tab === 'yesterday' ? '昨日' : '近7天' }}
@@ -264,7 +264,7 @@ function openCustomTime() {
       </view>
 
       <!-- 完成度总览卡 -->
-      <view class="relative overflow-hidden rounded-3xl from-blue-500 via-purple-500 to-pink-500 bg-gradient-to-r p-5 shadow-lg animate-fade-in-up">
+      <view class="relative overflow-hidden rounded-3xl from-blue-500 via-purple-500 to-pink-500 bg-gradient-to-r p-5 shadow-lg">
         <view class="absolute h-32 w-32 rounded-full bg-white opacity-10 -right-10 -top-10" />
         <view class="absolute h-28 w-28 rounded-full bg-white opacity-10 -bottom-12 -left-8" />
         <view class="relative">
@@ -316,17 +316,17 @@ function openCustomTime() {
       </view>
 
       <!-- 7天趋势 -->
-      <view class="mt-4 rounded-2xl bg-white p-4 shadow-sm animate-fade-in-up">
+      <view class="mt-4 rounded-2xl bg-card border border-card p-4">
         <view class="mb-3 flex items-center gap-2">
           <view class="h-4 w-1 rounded-full from-blue-500 to-purple-500 bg-gradient-to-b" />
-          <text class="text-sm text-gray-700 font-bold">7 天趋势</text>
+          <text class="text-sm font-semibold text-sub">7 天趋势</text>
         </view>
         <view class="space-y-4">
           <!-- 喝水柱状图 -->
           <view>
             <view class="mb-1.5 flex justify-between text-xs">
-              <text class="text-gray-500">💧 喝水（杯）</text>
-              <text class="text-blue-500 font-medium">平均 {{ avgCups }} 杯</text>
+              <text class="text-muted">💧 喝水（杯）</text>
+              <text class="text-sky-500 dark:text-sky-400 font-medium">平均 {{ avgCups }} 杯</text>
             </view>
             <view class="h-20 flex items-end justify-between gap-1">
               <view
@@ -335,18 +335,18 @@ function openCustomTime() {
                 class="flex flex-1 flex-col items-center justify-end gap-1"
               >
                 <view
-                  class="w-full rounded-t-md from-blue-400 to-cyan-400 bg-gradient-to-t transition-all"
+                  class="w-full rounded-t-md from-blue-500 to-cyan-400 bg-gradient-to-t transition-all"
                   :style="{ height: `${maxCups ? (v / maxCups) * 100 : 0}%`, minHeight: v > 0 ? '4px' : '0' }"
                 />
-                <text class="text-[10px] text-gray-400">{{ weekLabels[i] }}</text>
+                <text class="text-[10px] text-faint">{{ weekLabels[i] }}</text>
               </view>
             </view>
           </view>
           <!-- 睡眠柱状图 -->
           <view>
             <view class="mb-1.5 flex justify-between text-xs">
-              <text class="text-gray-500">🌙 睡眠（小时）</text>
-              <text class="text-purple-500 font-medium">平均 {{ avgSleep }} h</text>
+              <text class="text-muted">🌙 睡眠（小时）</text>
+              <text class="text-purple-500 dark:text-purple-400 font-medium">平均 {{ avgSleep }} h</text>
             </view>
             <view class="h-20 flex items-end justify-between gap-1">
               <view
@@ -355,10 +355,10 @@ function openCustomTime() {
                 class="flex flex-1 flex-col items-center justify-end gap-1"
               >
                 <view
-                  class="w-full rounded-t-md from-purple-400 to-indigo-400 bg-gradient-to-t transition-all"
+                  class="w-full rounded-t-md from-purple-500 to-indigo-400 bg-gradient-to-t transition-all"
                   :style="{ height: `${maxSleep ? (v / maxSleep) * 100 : 0}%`, minHeight: v > 0 ? '4px' : '0' }"
                 />
-                <text class="text-[10px] text-gray-400">{{ weekLabels[i] }}</text>
+                <text class="text-[10px] text-faint">{{ weekLabels[i] }}</text>
               </view>
             </view>
           </view>
@@ -368,11 +368,11 @@ function openCustomTime() {
       <!-- 非周视图显示详情 -->
       <template v-if="!isWeekView">
         <!-- 喝水模块 -->
-        <view class="mt-4 rounded-2xl bg-white p-4 shadow-sm animate-fade-in-up">
+        <view class="mt-4 rounded-2xl bg-card border border-card p-4">
           <view class="mb-3 flex items-center justify-between">
             <view class="flex items-center gap-2">
               <text class="text-xl">💧</text>
-              <text class="text-sm text-gray-700 font-bold">今日饮水</text>
+              <text class="text-sm font-semibold text-gray-200">今日饮水</text>
             </view>
             <text class="text-xs text-gray-400">目标 {{ WATER_DAILY_GOAL }} 杯</text>
           </view>
@@ -383,8 +383,8 @@ function openCustomTime() {
               :key="i"
               class="aspect-square flex items-center justify-center rounded-lg text-xs transition-all"
               :class="i <= viewCups
-                ? 'bg-gradient-to-br from-blue-400 to-cyan-400 text-white shadow-sm'
-                : 'bg-gray-100 text-gray-300'"
+                ? 'bg-gradient-to-br from-blue-500 to-cyan-400 text-white'
+                : 'bg-white/5 text-gray-600 border border-white/5'"
             >
               {{ i <= viewCups ? '✓' : '' }}
             </view>
@@ -392,18 +392,18 @@ function openCustomTime() {
           <!-- 进度条 -->
           <view class="mt-3">
             <view class="mb-1 flex justify-between text-xs">
-              <text class="text-gray-500">{{ viewCups }}/{{ WATER_DAILY_GOAL }} 杯</text>
-              <text class="text-blue-500 font-medium">{{ waterPercent }}%</text>
+              <text class="text-gray-400">{{ viewCups }}/{{ WATER_DAILY_GOAL }} 杯</text>
+              <text class="text-sky-400 font-medium">{{ waterPercent }}%</text>
             </view>
-            <view class="h-2 w-full overflow-hidden rounded-full bg-gray-100">
+            <view class="h-2 w-full overflow-hidden rounded-full bg-white/5">
               <view
-                class="h-full rounded-full from-blue-400 to-cyan-400 bg-gradient-to-r transition-all duration-500"
+                class="h-full rounded-full from-blue-500 to-cyan-400 bg-gradient-to-r transition-all duration-500"
                 :style="{ width: `${waterPercent}%` }"
               />
             </view>
           </view>
           <view class="mt-3 flex items-center justify-between">
-            <text class="text-xs text-gray-400">提醒间隔：{{ reminderInterval }}</text>
+            <text class="text-xs text-gray-500">提醒间隔：{{ reminderInterval }}</text>
             <view
               class="rounded-full from-blue-500 to-cyan-500 bg-gradient-to-r px-4 py-1.5 text-xs text-white font-medium shadow-sm transition-transform active:scale-95"
               @click="doRecordDrink"
@@ -414,46 +414,46 @@ function openCustomTime() {
         </view>
 
         <!-- 餐食 4 卡 -->
-        <view class="mt-4 animate-fade-in-up">
-          <view class="mb-3 flex items-center gap-2">
-            <view class="h-4 w-1 rounded-full from-green-500 to-emerald-500 bg-gradient-to-b" />
-            <text class="text-sm text-gray-700 font-bold">餐食打卡</text>
+        <view class="mt-4">
+          <view class="mb-2.5 flex items-center gap-2 px-1">
+            <view class="h-4 w-1 rounded-full from-emerald-500 to-teal-500 bg-gradient-to-b" />
+            <text class="text-sm font-semibold text-gray-200">餐食打卡</text>
           </view>
           <view class="space-y-3">
             <view
               v-for="m in MEAL_TYPES"
               :key="m.id"
-              class="rounded-2xl bg-white p-4 shadow-sm"
+              class="rounded-2xl bg-[#141b2d] border border-white/5 p-4"
             >
               <view class="flex items-center justify-between">
                 <view class="flex items-center gap-2">
                   <text class="text-xl">{{ m.emoji }}</text>
                   <view>
-                    <text class="text-sm text-gray-700 font-bold">{{ m.name }}</text>
+                    <text class="text-sm font-semibold text-gray-200">{{ m.name }}</text>
                     <view class="mt-0.5">
-                      <text class="text-[10px] text-gray-400">
+                      <text class="text-[10px] text-gray-500">
                         {{ m.timeRange[0] }} - {{ m.timeRange[1] }}
                       </text>
                     </view>
                   </view>
                 </view>
                 <view class="flex items-center gap-2">
-                  <text class="text-xs text-gray-400">7日打卡率</text>
-                  <text class="text-sm text-green-600 font-bold">
+                  <text class="text-[10px] text-gray-500">7日打卡率</text>
+                  <text class="text-sm text-emerald-400 font-bold">
                     {{ Math.round((getMealHistory(7).reduce((s, d) => s + (d.completed >= 2 ? 1 : 0), 0) / 7) * 100) }}%
                   </text>
                 </view>
               </view>
               <!-- 模式推荐 -->
-              <view class="mt-2 rounded-xl bg-gray-50 p-2.5">
-                <view class="mb-1 text-xs text-gray-500">
+              <view class="mt-2 rounded-xl bg-[#0f1623] border border-white/5 p-2.5">
+                <view class="mb-1 text-[10px] text-gray-500">
                   💡 推荐
                 </view>
                 <view class="space-y-0.5">
                   <view
                     v-for="(tip, ti) in mealRec[m.id]"
                     :key="ti"
-                    class="text-xs text-gray-600 leading-relaxed"
+                    class="text-[11px] text-gray-400 leading-relaxed"
                   >
                     · {{ tip }}
                   </view>
@@ -464,16 +464,16 @@ function openCustomTime() {
                 <view
                   class="flex-1 rounded-xl py-2 text-center text-xs font-medium transition-all active:scale-95"
                   :class="viewMeals.completed >= 2 && currentMealType === m.id
-                    ? 'bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-sm'
+                    ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-sm'
                     : currentMealType === m.id
-                      ? 'border border-yellow-300 bg-yellow-100 text-yellow-700'
-                      : 'bg-gray-100 text-gray-600'"
+                      ? 'border border-amber-500/40 bg-amber-500/10 text-amber-400'
+                      : 'bg-white/5 text-gray-400 border border-white/5'"
                   @click="doToggleMeal(m.id)"
                 >
                   {{ viewMeals.completed >= 2 ? `${m.name} 已打卡 ✓` : '点击打卡' }}
                 </view>
                 <view
-                  class="rounded-xl bg-gray-100 p-2 transition-transform active:scale-95"
+                  class="rounded-xl bg-white/5 border border-white/5 p-2 transition-transform active:scale-95"
                   @click="openNote(m.id)"
                 >
                   <wd-icon name="edit" size="14px" color="#6b7280" />
@@ -484,18 +484,18 @@ function openCustomTime() {
         </view>
 
         <!-- 睡眠模块 -->
-        <view class="mt-4 rounded-2xl bg-white p-4 shadow-sm animate-fade-in-up">
+        <view class="mt-4 rounded-2xl bg-[#141b2d] border border-white/5 p-4">
           <view class="mb-3 flex items-center gap-2">
             <text class="text-xl">🌙</text>
-            <text class="text-sm text-gray-700 font-bold">睡眠追踪</text>
+            <text class="text-sm font-semibold text-gray-200">睡眠追踪</text>
           </view>
           <!-- 打卡按钮 -->
           <view class="flex gap-3">
             <view
-              class="flex-1 rounded-xl py-3 text-center text-sm font-medium transition-all active:scale-95"
+              class="flex-1 rounded-xl py-3 text-center text-sm font-medium transition-all active:scale-95 border"
               :class="viewSleep.bedTime
-                ? 'bg-purple-100 text-purple-600'
-                : 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow-sm'"
+                ? 'bg-purple-500/15 border-purple-500/30 text-purple-400'
+                : 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white border-white/20 shadow-sm'"
               @click="doBedWake('bed')"
             >
               <view class="flex flex-col items-center">
@@ -504,10 +504,10 @@ function openCustomTime() {
               </view>
             </view>
             <view
-              class="flex-1 rounded-xl py-3 text-center text-sm font-medium transition-all active:scale-95"
+              class="flex-1 rounded-xl py-3 text-center text-sm font-medium transition-all active:scale-95 border"
               :class="viewSleep.wakeTime
-                ? 'bg-indigo-100 text-indigo-600'
-                : 'bg-gradient-to-r from-indigo-500 to-blue-500 text-white shadow-sm'"
+                ? 'bg-indigo-500/15 border-indigo-500/30 text-indigo-400'
+                : 'bg-gradient-to-r from-indigo-500 to-blue-500 text-white border-white/20 shadow-sm'"
               @click="doBedWake('wake')"
             >
               <view class="flex flex-col items-center">
@@ -518,42 +518,42 @@ function openCustomTime() {
           </view>
           <!-- 重置 -->
           <view v-if="viewSleep.bedTime || viewSleep.wakeTime" class="mt-2 text-center">
-            <text class="text-xs text-gray-400 transition-colors active:text-gray-600" @click="doResetSleep">
+            <text class="text-xs text-gray-500 transition-colors active:text-gray-400" @click="doResetSleep">
               重新打卡
             </text>
           </view>
           <!-- 时长详情 -->
-          <view class="mt-4 rounded-xl from-purple-50 to-indigo-50 bg-gradient-to-br p-4">
+          <view class="mt-4 rounded-xl bg-gradient-to-br from-purple-500/10 to-indigo-500/10 border border-purple-500/20 p-4">
             <view class="flex items-end justify-between">
               <view>
-                <text class="text-xs text-gray-500">睡眠时长</text>
+                <text class="text-[11px] text-gray-500">睡眠时长</text>
                 <view class="mt-1 flex items-baseline gap-1">
-                  <text class="text-3xl text-purple-600 font-bold">{{ sleepHours }}</text>
+                  <text class="text-3xl text-purple-400 font-bold">{{ sleepHours }}</text>
                   <text class="text-sm text-gray-500">小时</text>
-                  <text class="ml-2 text-xs text-gray-400">/ 目标 {{ SLEEP_TARGET_DEFAULT }}h</text>
+                  <text class="ml-2 text-xs text-gray-500">/ 目标 {{ SLEEP_TARGET_DEFAULT }}h</text>
                 </view>
               </view>
               <view class="text-right">
-                <text class="text-xs text-gray-500">达成率</text>
-                <view class="mt-1 text-2xl text-purple-600 font-bold">
+                <text class="text-[11px] text-gray-500">达成率</text>
+                <view class="mt-1 text-2xl text-purple-400 font-bold">
                   {{ sleepPercent }}%
                 </view>
               </view>
             </view>
-            <view class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-white/60">
+            <view class="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-white/5">
               <view
-                class="h-full rounded-full from-purple-400 to-indigo-400 bg-gradient-to-r transition-all duration-500"
+                class="h-full rounded-full from-purple-500 to-indigo-400 bg-gradient-to-r transition-all duration-500"
                 :style="{ width: `${sleepPercent}%` }"
               />
             </view>
-            <view class="mt-3 rounded-lg bg-white/60 p-2.5">
-              <view class="text-xs text-gray-500">
+            <view class="mt-3 rounded-lg bg-white/5 border border-white/5 p-2.5">
+              <view class="text-[11px] text-gray-500">
                 💡 最佳睡眠时段提示
               </view>
-              <view class="mt-0.5 text-xs text-gray-600 leading-relaxed">
+              <view class="mt-0.5 text-[11px] text-gray-400 leading-relaxed">
                 · 建议 22:30 - 23:30 之间就寝，保证 7-9 小时高质量睡眠
               </view>
-              <view class="text-xs text-gray-600 leading-relaxed">
+              <view class="text-[11px] text-gray-400 leading-relaxed">
                 · 睡前 1 小时避免手机蓝光，可听白噪音助眠
               </view>
             </view>
@@ -563,14 +563,15 @@ function openCustomTime() {
     </view>
 
     <!-- 备注弹窗 -->
-    <wd-popup v-model="showNotePopup" position="bottom" :safe-area-inset-bottom="true">
+    <wd-popup v-model="showNotePopup" position="bottom" :safe-area-inset-bottom="true"
+      custom-style="border-top-left-radius: 24px; border-top-right-radius: 24px; background:#141b2d;">
       <view class="p-5">
         <view class="mb-4 flex items-center justify-between">
-          <text class="text-base text-gray-800 font-bold">
+          <text class="text-base text-white font-bold">
             {{ MEAL_TYPES.find(m => m.id === noteMealType)?.name }} 备注
           </text>
-          <view class="rounded-full bg-gray-100 p-1 active:scale-90" @click="showNotePopup = false">
-            <wd-icon name="close" size="16px" color="#6b7280" />
+          <view class="rounded-full bg-white/5 p-1.5 active:scale-90" @click="showNotePopup = false">
+            <wd-icon name="close" size="14px" color="#9ca3af" />
           </view>
         </view>
         <wd-textarea
@@ -578,11 +579,11 @@ function openCustomTime() {
           placeholder="记录这一餐..."
           :maxlength="200"
           :auto-height="true"
-          custom-style="background:#f9fafb; border-radius:12px;"
+          custom-style="background:#0f1623; border-radius:12px; color:#fff;"
         />
         <view class="mt-4 flex gap-3">
           <view class="flex-1">
-            <wd-button block @click="showNotePopup = false">
+            <wd-button block @click="showNotePopup = false" custom-style="background:#0f1623; color:#9ca3af;">
               取消
             </wd-button>
           </view>
@@ -596,25 +597,26 @@ function openCustomTime() {
     </wd-popup>
 
     <!-- 睡眠打卡弹窗 -->
-    <wd-popup v-model="bedWakePopup" position="bottom" :safe-area-inset-bottom="true">
+    <wd-popup v-model="bedWakePopup" position="bottom" :safe-area-inset-bottom="true"
+      custom-style="border-top-left-radius: 24px; border-top-right-radius: 24px; background:#141b2d;">
       <view class="p-5">
         <view class="mb-4 flex items-center justify-between">
-          <text class="text-base text-gray-800 font-bold">
+          <text class="text-base text-white font-bold">
             {{ bedWakePopup === 'bed' ? '🌙 就寝打卡' : '🌅 起床打卡' }}
           </text>
-          <view class="rounded-full bg-gray-100 p-1 active:scale-90" @click="bedWakePopup = null">
-            <wd-icon name="close" size="16px" color="#6b7280" />
+          <view class="rounded-full bg-white/5 p-1.5 active:scale-90" @click="bedWakePopup = null">
+            <wd-icon name="close" size="14px" color="#9ca3af" />
           </view>
         </view>
         <view class="space-y-3">
           <view
-            class="rounded-xl from-purple-500 to-indigo-500 bg-gradient-to-r py-3.5 text-center text-sm text-white font-medium shadow-sm transition-transform active:scale-95"
+            class="rounded-xl from-purple-500 to-indigo-500 bg-gradient-to-r py-3.5 text-center text-sm text-white font-medium transition-transform active:scale-95"
             @click="confirmBedWake"
           >
             记录当前时间
           </view>
           <view
-            class="rounded-xl bg-gray-100 py-3.5 text-center text-sm text-gray-600 font-medium transition-transform active:scale-95"
+            class="rounded-xl bg-white/5 border border-white/5 py-3.5 text-center text-sm text-gray-300 font-medium transition-transform active:scale-95"
             @click="openCustomTime"
           >
             选择其他时间

@@ -1,19 +1,19 @@
 <script setup lang="ts">
-// i-carbon-code
+import { storeToRefs } from 'pinia'
 import { customTabbarEnable, needHideNativeTabbar, tabbarCacheEnable } from './config'
 import { tabbarList, tabbarStore } from './store'
 import TabbarItem from './TabbarItem.vue'
+import { useThemeStore } from '@/app/store'
+
+const themeStore = useThemeStore()
+const { theme } = storeToRefs(themeStore)
 
 // #ifdef MP-WEIXIN
-// 将自定义节点设置成虚拟的（去掉自定义组件包裹层），更加接近Vue组件的表现，能更好的使用flex属性
 defineOptions({
   virtualHost: true,
 })
 // #endif
 
-/**
- * 中间的鼓包tabbarItem的点击事件
- */
 function handleClickBulge() {
   uni.showToast({
     title: '点击了中间的鼓包tabbarItem',
@@ -22,7 +22,6 @@ function handleClickBulge() {
 }
 
 function handleClick(index: number) {
-  // 当前高亮和真实页面都已经是目标 tab 时，不重复跳转
   if (index === tabbarStore.curIdx && tabbarStore.isCurrentRouteTabbarItem(index)) {
     return
   }
@@ -58,17 +57,13 @@ function handleClick(index: number) {
     })
   }
 }
+
 // #ifndef MP-WEIXIN || MP-ALIPAY
-// 因为有了 custom:true， 微信里面不需要多余的hide操作
 onLoad(() => {
-  // 解决原生 tabBar 未隐藏导致有2个 tabBar 的问题
   needHideNativeTabbar
   && uni.hideTabBar({
     fail(err) {
       console.log('hideTabBar fail: ', err)
-    },
-    success(res) {
-      // console.log('hideTabBar success: ', res)
     },
   })
 })
@@ -76,28 +71,31 @@ onLoad(() => {
 
 // #ifdef MP-ALIPAY
 onMounted(() => {
-  // 解决支付宝自定义tabbar 未隐藏导致有2个 tabBar 的问题; 注意支付宝很特别，需要在 onMounted 钩子调用
-  customTabbarEnable // 另外，支付宝里面，只要是 customTabbar 都需要隐藏
+  customTabbarEnable
   && uni.hideTabBar({
     fail(err) {
       console.log('hideTabBar fail: ', err)
     },
-    success(res) {
-      // console.log('hideTabBar success: ', res)
-    },
   })
 })
 // #endif
-const activeColor = 'var(--wot-color-theme, #1890ff)'
-const inactiveColor = '#666'
+
+const activeColor = 'var(--wot-color-theme, #3b82f6)'
+const inactiveColorLight = '#64748b'
+const inactiveColorDark = '#94a3b8'
 function getColorByIndex(index: number) {
-  return tabbarStore.curIdx === index ? activeColor : inactiveColor
+  if (tabbarStore.curIdx === index) return activeColor
+  return theme.value === 'dark' ? inactiveColorDark : inactiveColorLight
 }
 </script>
 
 <template>
   <view v-if="customTabbarEnable" class="h-50px pb-safe">
-    <view class="border-and-fixed bg-white" @touchmove.stop.prevent>
+    <view
+      class="border-and-fixed"
+      :class="theme === 'dark' ? 'tabbar-dark' : 'tabbar-light'"
+      @touchmove.stop.prevent
+    >
       <view class="h-50px flex items-center">
         <view
           v-for="(item, index) in tabbarList" :key="index"
@@ -106,15 +104,13 @@ function getColorByIndex(index: number) {
           @click="handleClick(index)"
         >
           <view v-if="item.isBulge" class="relative">
-            <!-- 中间一个鼓包tabbarItem的处理 -->
-            <view class="bulge">
+            <view class="bulge" :class="theme === 'dark' ? '!bg-[#0f1623]' : '!bg-white'">
               <TabbarItem :item="item" :index="index" class="text-center" is-bulge />
             </view>
           </view>
           <TabbarItem v-else :item="item" :index="index" class="relative px-3 text-center" />
         </view>
       </view>
-
       <view class="pb-safe" />
     </view>
   </view>
@@ -127,10 +123,17 @@ function getColorByIndex(index: number) {
   left: 0;
   right: 0;
   z-index: 1000;
-  border-top: 1px solid #eee;
   box-sizing: border-box;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-// 中间鼓包的样式
+.tabbar-light {
+  background-color: #ffffff;
+  border-top: 1px solid #eeeeee;
+}
+.tabbar-dark {
+  background-color: #0f1623;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
 .bulge {
   position: absolute;
   top: -20px;
@@ -144,10 +147,6 @@ function getColorByIndex(index: number) {
   height: 250rpx;
   border-radius: 50%;
   background-color: #fff;
-  box-shadow: inset 0 0 0 1px #fefefe;
-
-  &:active {
-    // opacity: 0.8;
-  }
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 </style>

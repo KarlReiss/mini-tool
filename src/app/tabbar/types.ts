@@ -17,7 +17,7 @@ export interface CustomTabBarItem {
   text: string
   pagePath: RemoveLeadingSlashFromUnion<_LocationUrl>
   /** 图标类型，不建议用 image 模式，因为需要配置 2 张图，更麻烦 */
-  iconType: 'uiLib' | 'unocss' | 'iconfont' | 'image'
+  iconType: 'uiLib' | 'unocss' | 'iconfont' | 'image' | 'emoji'
   /**
    * icon 的路径
    * - uiLib: wot-design-uni 图标的 icon prop

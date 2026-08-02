@@ -1,4 +1,4 @@
-<script lang="ts" setup>
+<script setup lang="ts">
 import DailyHabitCard from '@/components/DailyHabitCard.vue'
 import DiceDigit from '@/components/DiceDigit.vue'
 import {
@@ -105,27 +105,27 @@ onUnmounted(() => {
   <view>
     <DailyHabitCard class="mb-4" />
     <!-- 顶部实时时钟 -->
-    <view class="pb-2 text-center animate-fade-in-up">
-      <view class="text-xs text-gray-400">
+    <view class="pb-2 text-center">
+      <view class="text-[11px] text-gray-500">
         {{ dateStr }}
       </view>
-      <view class="mt-1 inline-block rounded-full bg-gray-100 px-3 py-1">
-        <text class="text-sm text-gray-600 font-medium font-mono">{{ timeStr }}</text>
+      <view class="mt-1 inline-block rounded-full bg-white/5 border border-white/5 px-3 py-1">
+        <text class="text-sm text-gray-300 font-medium font-mono">{{ timeStr }}</text>
       </view>
     </view>
 
     <!-- 非工作日状态 -->
     <view
       v-if="!isWork"
-      class="flex flex-col items-center rounded-3xl from-amber-100 to-orange-100 bg-gradient-to-br px-6 py-14 shadow-lg animate-fade-in-up"
+      class="flex flex-col items-center rounded-3xl from-amber-500/20 to-orange-500/20 bg-gradient-to-br px-6 py-12 border border-amber-500/20"
     >
       <view class="text-5xl animate-breathe">
         🎉
       </view>
-      <text class="mt-5 text-xl text-gray-700 font-bold">
+      <text class="mt-5 text-lg text-gray-100 font-bold">
         今天是非工作日
       </text>
-      <text class="mt-2 text-sm text-gray-400">
+      <text class="mt-2 text-xs text-gray-400">
         好好休息，享受生活 🌿
       </text>
     </view>
@@ -134,7 +134,7 @@ onUnmounted(() => {
     <view v-else>
       <!-- 主倒计时卡片 -->
       <view
-        class="relative overflow-hidden rounded-3xl shadow-lg animate-fade-in-up"
+        class="relative overflow-hidden rounded-3xl shadow-lg"
         :class="`bg-gradient-to-br ${themeConfig.bg}`"
       >
         <!-- 装饰光圈 -->
@@ -178,25 +178,25 @@ onUnmounted(() => {
       </view>
 
       <!-- 上午时段：副信息卡 -->
-      <view v-if="period === 'morning'" class="mt-3 rounded-2xl bg-white px-5 py-3 shadow-sm animate-fade-in-up">
+      <view v-if="period === 'morning'" class="mt-3 rounded-2xl bg-[#141b2d] border border-white/5 px-5 py-3">
         <view class="flex items-center justify-between">
           <view class="flex items-center gap-2">
             <view class="h-2 w-2 rounded-full bg-blue-400" />
-            <text class="text-sm text-gray-500">距下班总计</text>
+            <text class="text-sm text-gray-400">距下班总计</text>
           </view>
-          <text class="text-sm text-gray-700 font-medium">{{ formatTotal(offWorkCountdown) }}</text>
+          <text class="text-sm text-gray-200 font-medium">{{ formatTotal(offWorkCountdown) }}</text>
         </view>
       </view>
 
       <!-- 已下班状态 -->
       <view
         v-if="period === 'after_work'"
-        class="mt-3 flex flex-col items-center rounded-2xl bg-white px-6 py-8 shadow-sm animate-fade-in-up"
+        class="mt-3 flex flex-col items-center rounded-2xl bg-[#141b2d] border border-white/5 px-6 py-8"
       >
         <view class="text-4xl animate-breathe">
           🌙
         </view>
-        <text class="mt-4 text-xl text-purple-600 font-bold">
+        <text class="mt-4 text-lg text-purple-300 font-bold">
           辛苦了，好好休息！
         </text>
       </view>
@@ -204,7 +204,7 @@ onUnmounted(() => {
       <!-- 休息提醒卡片 -->
       <view
         v-if="period === 'morning' || period === 'afternoon'"
-        class="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm animate-fade-in-up"
+        class="mt-4 overflow-hidden rounded-2xl bg-[#141b2d] border border-white/5"
         :class="{ 'animate-glow': breakInfo.isBreakTime }"
       >
         <view class="px-5 py-4">
@@ -212,23 +212,23 @@ onUnmounted(() => {
             <view class="flex items-center gap-2">
               <view
                 class="h-2.5 w-2.5 rounded-full animate-breathe"
-                :class="breakInfo.isBreakTime ? 'bg-orange-500' : 'bg-gray-300'"
+                :class="breakInfo.isBreakTime ? 'bg-orange-500' : 'bg-gray-500'"
               />
-              <text class="text-sm text-gray-700 font-bold">休息提醒</text>
+              <text class="text-sm text-gray-100 font-bold">休息提醒</text>
             </view>
-            <text class="text-xs text-gray-400">每 {{ schedule.breakInterval }} 分钟</text>
+            <text class="text-[11px] text-gray-500">每 {{ schedule.breakInterval }} 分钟</text>
           </view>
 
           <!-- 休息周期进度 -->
           <view class="mt-4">
-            <view class="mb-1 flex justify-between text-xs">
-              <text class="text-gray-400">{{ breakInfo.currentCycleStart }}</text>
-              <text class="text-gray-400">{{ breakInfo.nextBreakTime }}</text>
+            <view class="mb-1 flex justify-between text-[11px]">
+              <text class="text-gray-500">{{ breakInfo.currentCycleStart }}</text>
+              <text class="text-gray-500">{{ breakInfo.nextBreakTime }}</text>
             </view>
-            <view class="h-2 w-full overflow-hidden rounded-full bg-gray-100">
+            <view class="h-2 w-full overflow-hidden rounded-full bg-white/5">
               <view
                 class="h-full rounded-full transition-all duration-1000 ease-linear"
-                :class="breakInfo.isBreakTime ? 'bg-orange-500' : 'bg-gradient-to-r from-orange-300 to-orange-500'"
+                :class="breakInfo.isBreakTime ? 'bg-orange-500' : 'bg-gradient-to-r from-orange-400 to-orange-500'"
                 :style="{ width: `${breakInfo.workedMinutes / schedule.breakInterval * 100}%` }"
               />
             </view>
@@ -236,19 +236,19 @@ onUnmounted(() => {
 
           <view class="mt-3 flex items-center justify-between">
             <view>
-              <text class="text-xs text-gray-400">已工作</text>
-              <text class="ml-1 text-sm text-gray-700 font-bold">{{ breakInfo.workedMinutes }}分</text>
+              <text class="text-[11px] text-gray-500">已工作</text>
+              <text class="ml-1 text-sm text-gray-200 font-bold">{{ breakInfo.workedMinutes }}分</text>
             </view>
             <view>
-              <text class="text-xs text-gray-400">距下次休息</text>
+              <text class="text-[11px] text-gray-500">距下次休息</text>
               <DiceDigit
                 class="ml-1 text-sm font-bold"
-                :class="breakInfo.remainingMinutes <= 5 ? 'text-orange-500' : 'text-gray-700'"
+                :class="breakInfo.remainingMinutes <= 5 ? 'text-orange-400' : 'text-gray-200'"
                 :value="String(breakInfo.remainingMinutes)"
               />
               <text
                 class="text-sm font-bold"
-                :class="breakInfo.remainingMinutes <= 5 ? 'text-orange-500' : 'text-gray-700'"
+                :class="breakInfo.remainingMinutes <= 5 ? 'text-orange-400' : 'text-gray-200'"
               >分</text>
             </view>
           </view>
@@ -256,7 +256,7 @@ onUnmounted(() => {
           <!-- 休息时间到：强烈提醒 -->
           <view
             v-if="breakInfo.isBreakTime"
-            class="mt-4 rounded-xl from-orange-400 to-red-400 bg-gradient-to-r px-4 py-3 text-center animate-shake"
+            class="mt-4 rounded-xl from-orange-500 to-red-500 bg-gradient-to-r px-4 py-3 text-center animate-shake"
           >
             <text class="text-base text-white font-bold">⏰ 该休息放松一下了！</text>
             <view class="mt-1 text-xs text-white opacity-80">

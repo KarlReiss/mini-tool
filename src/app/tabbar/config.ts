@@ -54,32 +54,32 @@ export const nativeTabbarList: NativeTabBarItem[] = [
 // 如果需要配置鼓包，需要在 'tabbar/store.ts' 里面设置，最后在 `tabbar/index.vue` 里面更改鼓包的图片
 export const customTabbarList: CustomTabBarItem[] = [
   {
-    text: '助手',
+    text: '首页',
     pagePath: 'pages/index/index',
-    iconType: 'uiLib',
-    icon: 'home',
-    iconActive: 'home1',
+    iconType: 'emoji',
+    icon: '🏠',
+    iconActive: '🏠',
   },
   {
     text: '模式',
     pagePath: 'pages/modes/index',
-    iconType: 'uiLib',
-    icon: 'view-module',
-    iconActive: 'view-module',
+    iconType: 'emoji',
+    icon: '🧩',
+    iconActive: '🧩',
   },
   {
     text: '工具',
     pagePath: 'pages/tools/index',
-    iconType: 'uiLib',
-    icon: 'tools',
-    iconActive: 'tools',
+    iconType: 'emoji',
+    icon: '🧰',
+    iconActive: '🧰',
   },
   {
-    text: '设置',
-    pagePath: 'pages/settings/settings',
-    iconType: 'uiLib',
-    icon: 'setting',
-    iconActive: 'setting1',
+    text: '我的',
+    pagePath: 'pages/me/me',
+    iconType: 'emoji',
+    icon: '👤',
+    iconActive: '👤',
   },
 ]
 

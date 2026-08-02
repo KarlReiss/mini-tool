@@ -1,0 +1,136 @@
+import type { Preset } from 'unocss'
+
+import { presetUni } from '@uni-helper/unocss-preset-uni'
+import { presetLegacyCompat } from '@unocss/preset-legacy-compat'
+import {
+  defineConfig,
+  presetIcons,
+  transformerDirectives,
+  transformerVariantGroup,
+} from 'unocss'
+
+export default defineConfig({
+  presets: [
+    presetUni({
+      attributify: false,
+    }),
+    presetIcons({
+      scale: 1.2,
+      warn: true,
+      extraProperties: {
+        'display': 'inline-block',
+        'vertical-align': 'middle',
+      },
+      collections: {
+        carbon: () => import('@iconify-json/carbon/icons.json').then(i => i.default),
+        fa: () => import('@iconify-json/fa/icons.json').then(i => i.default),
+      },
+    }),
+    presetLegacyCompat({
+      commaStyleColorFunction: true,
+      legacyColorSpace: true,
+    }) as Preset,
+  ],
+  transformers: [
+    transformerDirectives(),
+    transformerVariantGroup(),
+  ],
+  shortcuts: [
+    {
+      center: 'flex justify-center items-center',
+    },
+  ],
+  safelist: [
+    'i-carbon-code',
+    'i-carbon-location',
+    'i-carbon-home',
+    'i-carbon-user',
+    'i-carbon-cube',
+    'i-carbon-notebook',
+    'i-carbon-warning-alt',
+    'i-carbon-ibm-watson-language-translator',
+    'i-carbon-menu',
+    'i-fa-camera',
+    'i-fa-book',
+    'i-fa-edit',
+    'i-fa-flask',
+    'i-fa-exclamation-triangle',
+    'i-carbon-identification',
+    'i-fa-toggle-on',
+    'i-fa-database',
+    'i-fa-graduation-cap',
+    'i-fa-cog',
+    'i-fa-fire',
+    'i-fa-leaf',
+    'i-fa-circle',
+    'i-fa-th-large',
+    'i-fa-archive',
+    'i-fa-fire-extinguisher',
+    'i-fa-search',
+    'i-fa-user',
+    'i-carbon-calendar',
+    'i-carbon-chevron-right',
+    'i-carbon-time',
+    'i-carbon-user-multiple',
+    'i-carbon-document',
+    'i-carbon-sun',
+    'i-carbon-snowflake',
+    'i-carbon-temperature',
+    'i-carbon-scan',
+    'i-fa-print',
+    'i-carbon-settings',
+    'i-fa-upload',
+    'i-fa-file-text-o',
+    'i-fa-check-circle',
+    'i-fa-close',
+    'i-fa-save',
+    'i-fa-copy',
+    'i-fa-trash-o',
+    'i-carbon-temperature-celsius',
+    'i-carbon-circle-dash',
+    'i-carbon-renew',
+    'i-fa-paper-plane',
+    'i-fa-clock-o',
+    'i-fa-phone',
+    'i-fa-id-card',
+    'i-fa-map-marker',
+    'i-fa-calendar',
+    'i-fa-user-plus',
+    'i-fa-pencil',
+    'i-fa-check',
+    'i-fa-inbox',
+    'i-fa-chevron-up',
+    'i-fa-chevron-down',
+    'i-fa-spinner',
+    'i-carbon-screen',
+    'i-carbon-moon',
+    'i-carbon-settings-adjust',
+    'i-carbon-text-color',
+    'i-carbon-update-now',
+    'i-carbon-checkmark-filled',
+    'i-carbon-warning-filled',
+    'i-carbon-battery-half',
+    'i-carbon-text-scale',
+    'i-carbon-security',
+  ],
+  rules: [
+    [
+      'p-safe',
+      {
+        padding:
+          'env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)',
+      },
+    ],
+    ['pt-safe', { 'padding-top': 'env(safe-area-inset-top)' }],
+    ['pb-safe', { 'padding-bottom': 'env(safe-area-inset-bottom)' }],
+  ],
+  theme: {
+    colors: {
+      primary: 'var(--wot-color-theme,#0957DE)',
+    },
+    fontSize: {
+      '2xs': ['20rpx', '28rpx'],
+      '3xs': ['18rpx', '26rpx'],
+    },
+  },
+})

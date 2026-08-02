@@ -1,0 +1,3273 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "默认模块",
+    "description": "试剂耗材入库/出库、危化品入库/出库，共 4 组 12 个接口",
+    "version": "1.0.0"
+  },
+  "tags": [
+    { "name": "危化品入库" },
+    { "name": "危化品出库" },
+    { "name": "试剂耗材出库" },
+    { "name": "试剂耗材入库" },
+    { "name": "小程序-来访申请" },
+    { "name": "OCR识别" },
+    { "name": "OCR记录管理" },
+    { "name": "小程序-环境监控设备" },
+    { "name": "小程序-待签字" }
+  ],
+  "paths": {
+    "/lims/app/labInfo/list": {
+      "get": {
+        "summary": "电子实验记录分页",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "x-access-token",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODE2Mzk4MTUsInVzZXJJZCI6IjIwNjY0Njc4MTYzNzE3Nzc1MzgiLCJ1c2VybmFtZSI6IjE5MTg4NDg3MjIzIn0.Ur6wriA27biBMk4QpuFs90Mmi0bL7n--H7jK9q2tIes",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/labInfo/detail/{id}": {
+      "get": {
+        "summary": "电子实验记录本详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "2059806151803609088",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-access-token",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODE2NDIwMTUsInVzZXJJZCI6IjIwNjY0Njc4MTYzNzE3Nzc1MzgiLCJ1c2VybmFtZSI6IjE5MTg4NDg3MjIzIn0.RIzZ34SaaqF4obqeOQd0FHKLMnbl26CYO-9Ceeor4SE",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/sys/wxLogin": {
+      "post": {
+        "summary": "登录接口",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "code": "0b3Lax200zjDwW1H2p200et3ep3Lax20"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/sys/wxRegister": {
+      "post": {
+        "summary": "注册接口",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "code": "0c3UbtGa1sGHSL0zM1Ia1bJ4l10UbtGM",
+                "phoneCode": "83ad70ff4674889aee3eba68605f6aa817d5dd9f3f554b900cf4d56a556b4cb2"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/third/user/getInfoByToken": {
+      "get": {
+        "summary": "根据token获取用户信息",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": "\r\n"
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/user/editRealname": {
+      "post": {
+        "summary": "修改用户名头像",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "realname": "基础医学实验室001",
+                "avatar": "10100317_1776997391186.png"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/hazardousReceive/list": {
+      "get": {
+        "summary": "危化品入库列表",
+        "deprecated": false,
+        "description": "分页查询危化品采购入库单（状态≠0）",
+        "tags": [
+          "危化品入库"
+        ],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "页码",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "每页条数",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": 20
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "操作成功！",
+                  "result": {
+                    "records": [
+                      {
+                        "id": "xxx",
+                        "supplierName": "XX化工",
+                        "procureName": "甲醛溶液",
+                        "batchNumber": "F20260605",
+                        "receiveNumber": 5,
+                        "inventoryNumber": 2,
+                        "hazardousReceiveStatus": 2,
+                        "createTime": "2026-06-10 09:00:00"
+                      }
+                    ],
+                    "total": 1,
+                    "size": 20,
+                    "current": 1,
+                    "pages": 1
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/hazardousReceive/scan/{batchNumber}": {
+      "get": {
+        "summary": "危化品扫码查详情",
+        "deprecated": false,
+        "description": "扫批次码查询危化品采购单详情",
+        "tags": [
+          "危化品入库"
+        ],
+        "parameters": [
+          {
+            "name": "batchNumber",
+            "in": "path",
+            "description": "批次号",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "操作成功！",
+                  "result": {
+                    "receive": {
+                      "id": "xxx",
+                      "supplierName": "XX化工",
+                      "procureName": "甲醛溶液",
+                      "batchNumber": "F20260605",
+                      "receiveNumber": 5,
+                      "inventoryNumber": 2,
+                      "hazardousReceiveStatus": 2
+                    },
+                    "maxInbound": 3,
+                    "procureTimeNum": 24,
+                    "procureTimeType": 2
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/hazardousReceive/inbound": {
+      "post": {
+        "summary": "危化品确认入库",
+        "deprecated": false,
+        "description": "危化品确认入库，额外支持危化品类型/包装方式/存放地点",
+        "tags": [
+          "危化品入库"
+        ],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "采购单ID",
+                    "examples": [
+                      "xxx"
+                    ]
+                  },
+                  "number": {
+                    "type": "integer",
+                    "description": "本次入库数量",
+                    "examples": [
+                      3
+                    ]
+                  },
+                  "batchNumber": {
+                    "type": "string",
+                    "description": "批次号",
+                    "examples": [
+                      "F20260605"
+                    ]
+                  },
+                  "startTime": {
+                    "type": "string",
+                    "description": "生产日期 yyyy-MM-dd",
+                    "examples": [
+                      "2026-06-05"
+                    ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "description": "备注",
+                    "examples": [
+                      ""
+                    ]
+                  },
+                  "hazardousType": {
+                    "type": "integer",
+                    "description": "危化品类型字典值",
+                    "examples": [
+                      1
+                    ]
+                  },
+                  "hazardousPackType": {
+                    "type": "integer",
+                    "description": "包装方式字典值",
+                    "examples": [
+                      1
+                    ]
+                  },
+                  "addressName": {
+                    "type": "string",
+                    "description": "存放地点",
+                    "examples": [
+                      "危化品柜-1"
+                    ]
+                  },
+                  "addressPosition": {
+                    "type": "string",
+                    "description": "库存位置",
+                    "examples": [
+                      "A排3列"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "number"
+                ]
+              },
+              "example": {
+                "id": "xxx",
+                "number": 3,
+                "batchNumber": "F20260605",
+                "startTime": "2026-06-05",
+                "detail": "",
+                "hazardousType": 1,
+                "hazardousPackType": 1,
+                "addressName": "危化品柜-1",
+                "addressPosition": "A排3列"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "入库成功",
+                  "result": [
+                    "F20260605xxx1",
+                    "F20260605xxx2",
+                    "F20260605xxx3"
+                  ]
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/hazardousRecord/list": {
+      "get": {
+        "summary": "危化品出库申请列表",
+        "deprecated": false,
+        "description": "分页查询当前用户危化品出库（领用）申请列表",
+        "tags": [
+          "危化品出库"
+        ],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "页码",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "每页条数",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": 20
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "操作成功！",
+                  "result": {
+                    "records": [
+                      {
+                        "id": "xxx",
+                        "procureName": "甲醛溶液",
+                        "recordNumber": 2,
+                        "alreadyNumber": 0,
+                        "hazardousRecordStatus": 1,
+                        "recordName": "张研究员",
+                        "createTime": "2026-06-16 10:00:00",
+                        "hazardousInventory": {
+                          "id": "inv001",
+                          "inventoryNumber": 3,
+                          "batchNumber": "F20260605"
+                        }
+                      }
+                    ],
+                    "total": 1,
+                    "size": 20,
+                    "current": 1,
+                    "pages": 1
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/hazardousRecord/scan/{code}": {
+      "get": {
+        "summary": "危化品扫码查物品详情",
+        "deprecated": false,
+        "description": "扫物品条码查询 TbHazardousInventoryRelation 详情",
+        "tags": [
+          "危化品出库"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "description": "物品条码",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "操作成功！",
+                  "result": {
+                    "id": "rel001",
+                    "code": "F20260605xxx1",
+                    "batchNumber": "F20260605",
+                    "startTime": "2026-06-05",
+                    "endTime": "2027-06-05",
+                    "hazardousInventoryStatus": 1,
+                    "addressName": "危化品柜-1",
+                    "addressPosition": "A排3列",
+                    "hazardousInventory": {
+                      "id": "inv001",
+                      "procureName": "甲醛溶液",
+                      "procureSpec": "500mL/瓶",
+                      "inventoryNumber": 3
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/hazardousRecord/outbound": {
+      "post": {
+        "summary": "危化品确认出库",
+        "deprecated": false,
+        "description": "确认出库：标记 relation 已出库、扣减库存、更新申请单状态",
+        "tags": [
+          "危化品出库"
+        ],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "出库申请单ID",
+                    "examples": [
+                      "record001"
+                    ]
+                  },
+                  "codeList": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "扫描的物品条码列表",
+                    "examples": [
+                      [
+                        "F20260605xxx1",
+                        "F20260605xxx2"
+                      ]
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "codeList"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "出库成功"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/reagentRecord/list": {
+      "get": {
+        "summary": "试剂耗材出库申请列表",
+        "deprecated": false,
+        "description": "分页查询当前用户出库（领用）申请列表",
+        "tags": [
+          "试剂耗材出库"
+        ],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "页码",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "每页条数",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": 20
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "操作成功！",
+                  "result": {
+                    "records": [
+                      {
+                        "id": "xxx",
+                        "procureName": "Anti-P53抗体",
+                        "recordNumber": 3,
+                        "alreadyNumber": 1,
+                        "reagentRecordStatus": 6,
+                        "recordName": "张研究员",
+                        "createTime": "2026-06-15 14:00:00",
+                        "reagentInventory": {
+                          "id": "inv001",
+                          "inventoryNumber": 10,
+                          "batchNumber": "B20260601"
+                        },
+                        "outboundList": [
+                          {
+                            "code": "B20260601xxx1",
+                            "reagentInventoryStatus": 2
+                          }
+                        ]
+                      }
+                    ],
+                    "total": 1,
+                    "size": 20,
+                    "current": 1,
+                    "pages": 1
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/reagentRecord/scan/{code}": {
+      "get": {
+        "summary": "试剂耗材扫码查物品详情",
+        "deprecated": false,
+        "description": "扫物品条码查询 TbReagentInventoryRelation 详情",
+        "tags": [
+          "试剂耗材出库"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "description": "物品条码",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "操作成功！",
+                  "result": {
+                    "id": "rel001",
+                    "code": "B20260601xxx1",
+                    "batchNumber": "B20260601",
+                    "startTime": "2026-06-01",
+                    "endTime": "2027-06-01",
+                    "reagentInventoryStatus": 1,
+                    "reagentInventory": {
+                      "id": "inv001",
+                      "procureName": "Anti-P53抗体",
+                      "procureSpec": "100μL",
+                      "inventoryNumber": 10
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/reagentRecord/outbound": {
+      "post": {
+        "summary": "试剂耗材确认出库",
+        "deprecated": false,
+        "description": "确认出库：标记 relation 已出库、扣减库存、更新申请单状态",
+        "tags": [
+          "试剂耗材出库"
+        ],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "出库申请单ID",
+                    "examples": [
+                      "record001"
+                    ]
+                  },
+                  "codeList": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "扫描的物品条码列表",
+                    "examples": [
+                      [
+                        "B20260601xxx1",
+                        "B20260601xxx2"
+                      ]
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "codeList"
+                ]
+              },
+              "example": {
+                "id": "record001",
+                "codeList": [
+                  "B20260601xxx1",
+                  "B20260601xxx2"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "出库成功"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/reagentReceive/list": {
+      "get": {
+        "summary": "试剂耗材入库列表",
+        "deprecated": false,
+        "description": "分页查询采购入库单（状态≠0）",
+        "tags": [
+          "试剂耗材入库"
+        ],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "页码",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "每页条数",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "default": 20
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "操作成功！",
+                  "result": {
+                    "records": [
+                      {
+                        "id": "xxx",
+                        "supplierName": "XX生物科技",
+                        "procureName": "Anti-P53抗体",
+                        "procureSpec": "100μL",
+                        "batchNumber": "B20260601",
+                        "receiveNumber": 10,
+                        "inventoryNumber": 5,
+                        "reagentReceiveStatus": 2,
+                        "createTime": "2026-06-15 10:00:00"
+                      }
+                    ],
+                    "total": 1,
+                    "size": 20,
+                    "current": 1,
+                    "pages": 1
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/reagentReceive/scan/{batchNumber}": {
+      "get": {
+        "summary": "试剂耗材扫码查详情",
+        "deprecated": false,
+        "description": "扫批次码查询采购单详情及可入库数量、保质期参数",
+        "tags": [
+          "试剂耗材入库"
+        ],
+        "parameters": [
+          {
+            "name": "batchNumber",
+            "in": "path",
+            "description": "批次号（如 B20260601）",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "操作成功！",
+                  "result": {
+                    "receive": {
+                      "id": "xxx",
+                      "supplierName": "XX生物科技",
+                      "procureName": "Anti-P53抗体",
+                      "procureSpec": "100μL",
+                      "batchNumber": "B20260601",
+                      "receiveNumber": 10,
+                      "inventoryNumber": 5,
+                      "reagentReceiveStatus": 2
+                    },
+                    "maxInbound": 5,
+                    "procureTimeNum": 12,
+                    "procureTimeType": 2
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/reagentReceive/inbound": {
+      "post": {
+        "summary": "试剂耗材确认入库",
+        "deprecated": false,
+        "description": "确认入库：更新数量/库存/生成实物条码，根据采购类目保质期参数自动计算到期日",
+        "tags": [
+          "试剂耗材入库"
+        ],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "采购单ID",
+                    "examples": [
+                      "xxx"
+                    ]
+                  },
+                  "number": {
+                    "type": "integer",
+                    "description": "本次入库数量",
+                    "examples": [
+                      5
+                    ]
+                  },
+                  "batchNumber": {
+                    "type": "string",
+                    "description": "批次号",
+                    "examples": [
+                      "B20260601"
+                    ]
+                  },
+                  "startTime": {
+                    "type": "string",
+                    "description": "生产日期 yyyy-MM-dd",
+                    "examples": [
+                      "2026-06-01"
+                    ]
+                  },
+                  "detail": {
+                    "type": "string",
+                    "description": "备注",
+                    "examples": [
+                      ""
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "number"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                },
+                "example": {
+                  "success": true,
+                  "message": "入库成功",
+                  "result": [
+                    "B20260601xxx1",
+                    "B20260601xxx2"
+                  ]
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/user/search": {
+      "get": {
+        "summary": "用户模糊搜索",
+        "deprecated": false,
+        "description": "申请人/陪同人输入时实时搜索，模糊匹配 username 和 realname，最多返回 20 条",
+        "operationId": "searchUser",
+        "tags": [
+          "小程序-来访申请"
+        ],
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "description": "搜索关键词",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result_List_UserSearch_"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/laboratory/list": {
+      "get": {
+        "summary": "进入区域（实验室）列表",
+        "deprecated": false,
+        "description": "返回所有可用实验室区域，id + name 供下拉选择",
+        "operationId": "labList",
+        "tags": [
+          "小程序-来访申请"
+        ],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result_List_LabSelect_"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/safety/notice/list": {
+      "get": {
+        "summary": "安全须知列表",
+        "deprecated": false,
+        "description": "可选 labId 参数过滤该实验室关联的安全须知；不传则查所有已启用安全须知",
+        "operationId": "safetyNoticeList",
+        "tags": [
+          "小程序-来访申请"
+        ],
+        "parameters": [
+          {
+            "name": "labId",
+            "in": "query",
+            "description": "实验室ID（可选，传了则只返回该实验室关联的安全须知）",
+            "required": false,
+            "example": "2061008933558583298",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result_List_SafetyNotice_"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/visit/add": {
+      "post": {
+        "summary": "提交来访申请（含自动提审）",
+        "deprecated": false,
+        "description": "一次性提交来访申请所有信息，内部自动：\n1. 申请记录入库\n2. 自动启动工作流（提交审核）\n3. 状态更新为「审核中」\n\n签名图片以 base64 字符串传入 signature 字段",
+        "operationId": "addVisit",
+        "tags": [
+          "小程序-来访申请"
+        ],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitRequestAddParam"
+              },
+              "example": {
+                "applicantName": "张晓明",
+                "phone": "13800138000",
+                "idType": "1",
+                "idNumber": "110101199001011234",
+                "labId": "182367812378612",
+                "visitStartTime": "2026-06-25 09:00:00",
+                "visitEndTime": "2026-06-25 17:00:00",
+                "reason": "参观学习实验室仪器操作",
+                "escortId": "182367812378613",
+                "escortName": "李四",
+                "signature": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result_addVisit_"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/dict/getDictItems/{dictCode}": {
+      "get": {
+        "summary": "根据code查询数据字典",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "dictCode",
+            "in": "path",
+            "description": "",
+            "required": true,
+            "example": "idType",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/ai/ocr/api/recognize": {
+      "post": {
+        "summary": "OCR 识别",
+        "deprecated": false,
+        "description": "支持两种方式：传 image（新文件，保存+识别），或传 filePath（已有文件路径，直接读磁盘识别，不重复保存）。",
+        "tags": [
+          "OCR识别"
+        ],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "文件（jpg/jpeg/png/pdf），与 filePath 二选一",
+                    "example": ""
+                  },
+                  "filePath": {
+                    "type": "string",
+                    "description": "上传接口返回的文件路径，如 ocr/xxx.pdf，与 image 二选一",
+                    "example": ""
+                  },
+                  "fileName": {
+                    "example": "",
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "image": "",
+                "filePath": "",
+                "fileName": ""
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "识别成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OcrRecognizeResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/ai/ocr/record/list": {
+      "get": {
+        "summary": "分页查询记录列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "OCR记录管理"
+        ],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "description": "文件名关键字模糊搜索",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "筛选状态",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "success",
+                "failed"
+              ]
+            }
+          },
+          {
+            "name": "fileName",
+            "in": "query",
+            "description": "文件名精确搜索",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OcrListResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/ai/ocr/record/detail/{id}": {
+      "get": {
+        "summary": "获取记录详情（含原始 JSON）",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "OCR记录管理"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "记录 ID",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OcrDetailResponse"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/ai/ocr/record/delete/{id}": {
+      "delete": {
+        "summary": "删除记录（软删除）",
+        "deprecated": false,
+        "description": "",
+        "tags": [
+          "OCR记录管理"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "记录 ID",
+            "required": true,
+            "example": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "删除成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "examples": [
+                        true
+                      ]
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "删除成功"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/env/device/list": {
+      "get": {
+        "summary": "获取设备远程控制列表（分页）",
+        "deprecated": false,
+        "description": "分页返回所有温控设备（is_temp_control=1）的实时状态信息，包含从仪器档案补齐的名称、编号、类型等展示字段。",
+        "operationId": "appEnvDeviceList",
+        "tags": [
+          "小程序-环境监控设备"
+        ],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "页码",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "每页条数",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result_IPage_EnvDeviceVO"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/env/device/remoteSwitch": {
+      "post": {
+        "summary": "设备远程控制开关（小程序端）",
+        "deprecated": false,
+        "description": "远程开启/关闭指定温控设备的开关状态。操作记录会写入 tb_lims_env_device_log 表 { 'deviceId': '123456789', 'action':   '1',     /* 0. 关闭 1. 开启 'operator': '开机', */ /* 关闭    开机 */ 'reason': '小程序远程开启' }。",
+        "operationId": "appEnvDeviceRemoteSwitch",
+        "tags": [
+          "小程序-环境监控设备"
+        ],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemoteSwitchRequest"
+              },
+              "example": {
+                "deviceId": "123456789",
+                "action": "1",
+                "operator": "开机",
+                "reason": "小程序远程开启"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "操作成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result_String"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/framework/storage/page": {
+      "get": {
+        "summary": "样本存储分页",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "1",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "",
+            "required": false,
+            "example": "10",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/sign/pendingList": {
+      "get": {
+        "summary": "通用待签字列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "页码",
+            "required": false,
+            "example": "1",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "每页条数",
+            "required": false,
+            "example": "10",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "tb_lab_info（实验记录签字）, lims_visit_request（来访申请签字）, tb_lims_training_learn_record（学习记录签字）",
+            "required": false,
+            "example": "lims_visit_request",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/appDevice/storageInstrumentReserve/reserveList": {
+      "get": {
+        "summary": "设备预约列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "页码",
+            "required": false,
+            "example": "1",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "每页条数",
+            "required": false,
+            "example": "10",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "x-access-token",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODE2NDIwMTUsInVzZXJJZCI6IjIwNjY0Njc4MTYzNzE3Nzc1MzgiLCJ1c2VybmFtZSI6IjE5MTg4NDg3MjIzIn0.RIzZ34SaaqF4obqeOQd0FHKLMnbl26CYO-9Ceeor4SE",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/labInfo/doSign": {
+      "post": {
+        "summary": "通用保存签字",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "x-access-token",
+            "in": "header",
+            "description": "",
+            "required": false,
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODE2Mzk4MTUsInVzZXJJZCI6IjIwNjY0Njc4MTYzNzE3Nzc1MzgiLCJ1c2VybmFtZSI6IjE5MTg4NDg3MjIzIn0.Ur6wriA27biBMk4QpuFs90Mmi0bL7n--H7jK9q2tIes",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              },
+              "example": {
+                "dataId": "65de5eb129fc4eefb0eee5e79586520e",
+                "type": "tb_lims_training_learn_record",
+                "signData": "data:image/png;base64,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"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/sign/countByType": {
+      "get": {
+        "summary": "待签字数量统计",
+        "deprecated": false,
+        "description": "统计当前用户三种业务类型的待签字数量，数量为 0 也返回",
+        "operationId": "countByType",
+        "tags": [
+          "小程序-待签字"
+        ],
+        "parameters": [
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result_List_SignCountVO_"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/sign/allList": {
+      "get": {
+        "summary": "通用所有签字列表",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "pageNo",
+            "in": "query",
+            "description": "页码",
+            "required": false,
+            "example": "1",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "每页条数",
+            "required": false,
+            "example": "10",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "description": "tb_lab_info（实验记录签字）, lims_visit_request（来访申请签字）, tb_lims_training_learn_record（学习记录签字）",
+            "required": false,
+            "example": "tb_lab_info",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    },
+    "/lims/app/sign/detail": {
+      "get": {
+        "summary": "通用获取签字详情",
+        "deprecated": false,
+        "description": "",
+        "tags": [],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "description": "tb_lab_info（实验记录签字）, lims_visit_request（来访申请签字）, tb_lims_training_learn_record（学习记录签字）",
+            "required": false,
+            "example": "tb_lims_training_learn_record",
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "dataId",
+            "in": "query",
+            "description": "业务id",
+            "required": false,
+            "example": "65de5eb129fc4eefb0eee5e79586520e",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-Access-Token",
+            "in": "header",
+            "description": "",
+            "example": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw",
+            "schema": {
+              "type": "string",
+              "default": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODI0MTkxMzYsInVzZXJJZCI6IjIwNjk1ODg1NjU1MDQ1OTM5MjEiLCJ1c2VybmFtZSI6IjE3MzAwMDk2MjgyIn0.lt6cFMwAQrhaAYLEadbD_B7OCKXA7ViPZppJ41HfXsw"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": []
+      }
+    }
+  },
+  "webhooks": {},
+  "components": {
+    "schemas": {
+      "ApiResult": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "是否成功"
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息"
+          },
+          "result": {
+            "type": "object",
+            "description": "返回数据",
+            "properties": {}
+          }
+        }
+      },
+      "Result_IPage_EnvDeviceVO": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "是否成功",
+            "examples": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "返回消息",
+            "examples": [
+              "操作成功"
+            ]
+          },
+          "code": {
+            "type": "integer",
+            "description": "状态码",
+            "examples": [
+              200
+            ]
+          },
+          "result": {
+            "$ref": "#/components/schemas/IPage_EnvDeviceVO"
+          },
+          "timestamp": {
+            "type": "integer",
+            "description": "时间戳",
+            "examples": [
+              1719561600000
+            ]
+          }
+        }
+      },
+      "OcrRecognizeResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ApiResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "记录 ID（雪花算法）"
+                  },
+                  "fileName": {
+                    "type": "string",
+                    "description": "原文件名"
+                  },
+                  "fileType": {
+                    "type": "string",
+                    "description": "文件类型: image/pdf"
+                  },
+                  "fileSize": {
+                    "type": "integer",
+                    "description": "文件大小（字节）"
+                  },
+                  "filePath": {
+                    "type": "string",
+                    "description": "文件存储路径"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "状态: success/failed",
+                    "enum": [
+                      "success",
+                      "failed"
+                    ]
+                  },
+                  "avgConfidence": {
+                    "type": "number",
+                    "format": "float",
+                    "description": "平均置信度 0~1"
+                  },
+                  "blockCount": {
+                    "type": "integer",
+                    "description": "解析块数量"
+                  },
+                  "tableCount": {
+                    "type": "integer",
+                    "description": "表格数量"
+                  },
+                  "pageCount": {
+                    "type": "integer",
+                    "description": "PDF 页数"
+                  },
+                  "ocrDurationMs": {
+                    "type": "integer",
+                    "description": "识别耗时（毫秒）"
+                  },
+                  "createTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "创建时间"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Result_String": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "是否成功",
+            "examples": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "返回消息",
+            "examples": [
+              "操作成功"
+            ]
+          },
+          "code": {
+            "type": "integer",
+            "description": "状态码",
+            "examples": [
+              200
+            ]
+          },
+          "result": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "返回结果"
+          },
+          "timestamp": {
+            "type": "integer",
+            "description": "时间戳"
+          }
+        }
+      },
+      "OcrDetailResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ApiResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "fileName": {
+                    "type": "string"
+                  },
+                  "fileType": {
+                    "type": "string"
+                  },
+                  "fileSize": {
+                    "type": "integer"
+                  },
+                  "filePath": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "avgConfidence": {
+                    "type": "number"
+                  },
+                  "blockCount": {
+                    "type": "integer"
+                  },
+                  "tableCount": {
+                    "type": "integer"
+                  },
+                  "pageCount": {
+                    "type": "integer"
+                  },
+                  "textLength": {
+                    "type": "integer",
+                    "description": "识别文本总字符数"
+                  },
+                  "ocrDurationMs": {
+                    "type": "integer"
+                  },
+                  "ocrParsedText": {
+                    "type": "string",
+                    "description": "纯文本内容"
+                  },
+                  "ocrParsedBlocks": {
+                    "type": "string",
+                    "description": "结构化解析块 JSON"
+                  },
+                  "ocrRawResponse": {
+                    "type": "string",
+                    "description": "OCR 原始 JSON"
+                  },
+                  "createTime": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "IPage_EnvDeviceVO": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "description": "数据列表",
+            "items": {
+              "$ref": "#/components/schemas/EnvDeviceVO"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "description": "总记录数",
+            "examples": [
+              50
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "description": "每页条数",
+            "examples": [
+              10
+            ]
+          },
+          "current": {
+            "type": "integer",
+            "description": "当前页码",
+            "examples": [
+              1
+            ]
+          },
+          "pages": {
+            "type": "integer",
+            "description": "总页数",
+            "examples": [
+              5
+            ]
+          }
+        }
+      },
+      "SignCountVO": {
+        "type": "object",
+        "description": "待签字数量统计",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "业务类型"
+          },
+          "typeDesc": {
+            "type": "string",
+            "description": "类型中文描述"
+          },
+          "count": {
+            "type": "integer",
+            "description": "待签字数量"
+          }
+        }
+      },
+      "OcrListResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ApiResult"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "result": {
+                "type": "object",
+                "properties": {
+                  "records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "fileName": {
+                          "type": "string"
+                        },
+                        "fileType": {
+                          "type": "string"
+                        },
+                        "fileSize": {
+                          "type": "integer"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "avgConfidence": {
+                          "type": "number"
+                        },
+                        "blockCount": {
+                          "type": "integer"
+                        },
+                        "tableCount": {
+                          "type": "integer"
+                        },
+                        "ocrDurationMs": {
+                          "type": "integer"
+                        },
+                        "createTime": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "total": {
+                    "type": "integer",
+                    "description": "总记录数"
+                  },
+                  "pageNo": {
+                    "type": "integer",
+                    "description": "当前页码"
+                  },
+                  "pageSize": {
+                    "type": "integer",
+                    "description": "每页条数"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "EnvDeviceVO": {
+        "type": "object",
+        "description": "环境监控设备视图对象",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "主键ID"
+          },
+          "deviceId": {
+            "type": "string",
+            "description": "关联仪器档案ID（tb_storage_device.id）"
+          },
+          "sn": {
+            "type": "string",
+            "description": "设备SN编码"
+          },
+          "remoteSwitchNo": {
+            "type": "string",
+            "description": "远程开关编号（调硬件时用）"
+          },
+          "deviceNo": {
+            "type": "string",
+            "description": "设备编号（从仪器档案补齐）"
+          },
+          "deviceName": {
+            "type": "string",
+            "description": "设备名称（从仪器档案补齐）"
+          },
+          "deviceType": {
+            "type": "string",
+            "description": "设备类型（从仪器档案补齐）"
+          },
+          "make": {
+            "type": "string",
+            "description": "生产厂商"
+          },
+          "buyTime": {
+            "type": "string",
+            "description": "购置日期"
+          },
+          "address": {
+            "type": "string",
+            "description": "安装位置"
+          },
+          "responsible": {
+            "type": "string",
+            "description": "责任人"
+          },
+          "contact": {
+            "type": "string",
+            "description": "联系电话"
+          },
+          "onlineStatus": {
+            "type": "string",
+            "description": "在线状态（在线/离线）",
+            "examples": [
+              "在线"
+            ]
+          },
+          "switchStatus": {
+            "type": "string",
+            "description": "开关状态（开启/关闭）",
+            "examples": [
+              "开启"
+            ]
+          },
+          "runStatus": {
+            "type": "string",
+            "description": "运行状态（正常/故障）",
+            "examples": [
+              "正常"
+            ]
+          },
+          "currentTemp": {
+            "type": "number",
+            "format": "decimal",
+            "description": "当前温度",
+            "examples": [
+              23.5
+            ]
+          },
+          "currentHumidity": {
+            "type": "number",
+            "format": "decimal",
+            "description": "当前湿度",
+            "examples": [
+              45.2
+            ]
+          },
+          "electricity": {
+            "type": "string",
+            "description": "电量（0-4格电）",
+            "examples": [
+              "4"
+            ]
+          },
+          "tempHigh": {
+            "type": "number",
+            "format": "decimal",
+            "description": "温度上限（预警阈值）",
+            "examples": [
+              30
+            ]
+          },
+          "tempLow": {
+            "type": "number",
+            "format": "decimal",
+            "description": "温度下限（预警阈值）",
+            "examples": [
+              2
+            ]
+          },
+          "reportInterval": {
+            "type": "integer",
+            "description": "上报间隔（分钟）",
+            "examples": [
+              5
+            ]
+          },
+          "recordInterval": {
+            "type": "integer",
+            "description": "记录间隔（分钟）",
+            "examples": [
+              10
+            ]
+          },
+          "totalRunSeconds": {
+            "type": "integer",
+            "format": "int64",
+            "description": "累计运行时长（秒）",
+            "examples": [
+              36000
+            ]
+          },
+          "isRunning": {
+            "type": "boolean",
+            "description": "当前是否在运行中",
+            "examples": [
+              true
+            ]
+          },
+          "lastDataTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "最后一次数据时间",
+            "examples": [
+              "2026-06-29 14:30:00"
+            ]
+          },
+          "updateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "更新时间",
+            "examples": [
+              "2026-06-29 14:30:00"
+            ]
+          }
+        }
+      },
+      "Result_List_SignCountVO_": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string",
+            "examples": [
+              "操作成功"
+            ]
+          },
+          "code": {
+            "type": "integer",
+            "examples": [
+              200
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SignCountVO"
+            },
+            "examples": [
+              [
+                {
+                  "type": "tb_lab_info",
+                  "typeDesc": "实验记录",
+                  "count": 2
+                },
+                {
+                  "type": "tb_lims_training_learn_record",
+                  "typeDesc": "在线学习记录",
+                  "count": 1
+                },
+                {
+                  "type": "lims_visit_request",
+                  "typeDesc": "来访申请",
+                  "count": 0
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "RemoteSwitchRequest": {
+        "type": "object",
+        "description": "远程开关请求参数",
+        "required": [
+          "deviceId",
+          "action"
+        ],
+        "properties": {
+          "deviceId": {
+            "type": "string",
+            "description": "设备ID（主键）",
+            "examples": [
+              "123456789"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "description": "操作类型：on=开启，off=关闭",
+            "enum": [
+              "on",
+              "off"
+            ],
+            "examples": [
+              "on"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "description": "操作原因/说明（选填，会存入操作记录）",
+            "examples": [
+              "小程序远程开启"
+            ]
+          }
+        }
+      },
+      "UserSearchItem": {
+        "type": "object",
+        "description": "用户搜索结果",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "用户ID"
+          },
+          "realname": {
+            "type": "string",
+            "description": "用户真实姓名"
+          }
+        }
+      },
+      "Result_List_UserSearch_": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string",
+            "examples": [
+              "操作成功"
+            ]
+          },
+          "code": {
+            "type": "integer",
+            "examples": [
+              200
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserSearchItem"
+            },
+            "examples": [
+              [
+                {
+                  "id": "15329831729834",
+                  "realname": "张三"
+                },
+                {
+                  "id": "16253476542567",
+                  "realname": "张伟"
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "LabSelectItem": {
+        "type": "object",
+        "description": "实验室下拉选项",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "实验室ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "实验室名称"
+          }
+        }
+      },
+      "Result_List_LabSelect_": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string",
+            "examples": [
+              "操作成功"
+            ]
+          },
+          "code": {
+            "type": "integer",
+            "examples": [
+              200
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LabSelectItem"
+            },
+            "examples": [
+              [
+                {
+                  "id": "1",
+                  "name": "分子生物学实验室"
+                },
+                {
+                  "id": "2",
+                  "name": "细胞培养室"
+                }
+              ]
+            ]
+          }
+        }
+      },
+      "SafetyNotice": {
+        "type": "object",
+        "description": "安全须知",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string",
+            "description": "标题"
+          },
+          "type": {
+            "type": "string",
+            "description": "类型（数据字典 safety_notice_type）"
+          },
+          "content": {
+            "type": "string",
+            "description": "内容（富文本HTML）"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态（1=启用 0=禁用）"
+          },
+          "filePath": {
+            "type": "string",
+            "description": "附件路径"
+          },
+          "publisher": {
+            "type": "string",
+            "description": "发布人"
+          },
+          "publishTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "发布时间"
+          }
+        }
+      },
+      "Result_List_SafetyNotice_": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string",
+            "examples": [
+              "操作成功"
+            ]
+          },
+          "code": {
+            "type": "integer",
+            "examples": [
+              200
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SafetyNotice"
+            }
+          }
+        }
+      },
+      "VisitRequestAddParam": {
+        "type": "object",
+        "description": "提交来访申请请求参数",
+        "properties": {
+          "applicantName": {
+            "type": "string",
+            "description": "申请人姓名（不传则自动用当前用户真实姓名）"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "idType": {
+            "type": "string",
+            "description": "证件类型（数据字典 id_type，如 '1'=身份证）"
+          },
+          "idNumber": {
+            "type": "string",
+            "description": "证件号码"
+          },
+          "labId": {
+            "type": "string",
+            "description": "进入实验室ID（传了则自动补全 labName）"
+          },
+          "visitStartTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "来访开始时间"
+          },
+          "visitEndTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "来访结束时间"
+          },
+          "reason": {
+            "type": "string",
+            "description": "来访事由"
+          },
+          "escortId": {
+            "type": "string",
+            "description": "陪同人用户ID（传了则自动补全 escortName）"
+          },
+          "escortName": {
+            "type": "string",
+            "description": "陪同人姓名"
+          },
+          "signature": {
+            "type": "string",
+            "description": "签名图片 base64 字符串（不含 data:image prefix）"
+          }
+        },
+        "examples": [
+          {
+            "applicantName": "张晓明",
+            "phone": "13800138000",
+            "idType": "1",
+            "idNumber": "110101199001011234",
+            "labId": "182367812378612",
+            "visitStartTime": "2026-06-25 09:00:00",
+            "visitEndTime": "2026-06-25 17:00:00",
+            "reason": "参观学习实验室仪器操作",
+            "escortId": "182367812378613",
+            "escortName": "李四",
+            "signature": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+          }
+        ]
+      },
+      "Result_addVisit_": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "examples": [
+              true
+            ]
+          },
+          "message": {
+            "type": "string",
+            "examples": [
+              "提交成功"
+            ]
+          },
+          "code": {
+            "type": "integer",
+            "examples": [
+              200
+            ]
+          },
+          "data": {
+            "type": "string",
+            "description": "来访申请记录ID"
+          }
+        }
+      }
+    },
+    "responses": {},
+    "securitySchemes": {}
+  },
+  "servers": [
+    {
+      "url": "https://eai.natapp1.cc/yinpe-bioblank",
+      "description": "开发环境"
+    }
+  ],
+  "security": []
+}
